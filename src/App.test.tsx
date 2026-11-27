@@ -1,0 +1,249 @@
+// @vitest-environment jsdom
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { AppRoutes } from './App';
+import { teamData } from './data/team';
+import { CountdownTimer } from './components/events/CountdownTimer';
+
+function renderAt(route: string) {
+  return render(
+    <MemoryRouter
+      initialEntries={[route]}
+      future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+    >
+      <AppRoutes />
+    </MemoryRouter>
+  );
+}
+
+describe('MSLC Website Virtual DOM & Interactive Verification', () => {
+  let consoleErrorSpy: ReturnType<typeof vi.spyOn>;
+  let consoleWarnSpy: ReturnType<typeof vi.spyOn>;
+
+  beforeEach(() => {
+    window.scrollTo = vi.fn();
+    consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    consoleWarnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+    expect(consoleErrorSpy).not.toHaveBeenCalled();
+    expect(consoleWarnSpy).not.toHaveBeenCalled();
+    consoleErrorSpy.mockRestore();
+    consoleWarnSpy.mockRestore();
+  });
+
+  it('renders Home page sections, inauguration poster, countdown, and footer cleanly', () => {
+    renderAt('/');
+
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Learn.Build.Create.');
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: /More Than a Club\.\s*A Learning Community\./i,
+      })
+    ).toBeTruthy();
+    expect(screen.getAllByText('Vikram Sarabhai Hall, VIIT').length).toBeGreaterThanOrEqual(1);
+
+    const posterImgs = screen.getAllByAltText(/Inaugural Session poster/i) as HTMLImageElement[];
+    expect(posterImgs.length).toBeGreaterThanOrEqual(1);
+    for (const img of posterImgs) {
+      expect(img.getAttribute('src')).toBeTruthy();
+    }
+
+    expect(document.title).toContain('Home | Microsoft Student Learn Club');
+    expect(screen.getByRole('link', { name: /Skip to main content/i })).toBeTruthy();
+
+    // All 13 members must appear directly in the Homepage DOM grouped by team
+    expect(screen.getByRole('heading', { level: 3, name: 'Core Leadership' })).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Power Tools / Technical Team' })
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Web Development Team' })
+    ).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 3, name: 'Management Team' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 3, name: 'Media Team' })).toBeTruthy();
+
+    for (const member of teamData) {
+      expect(screen.getByText(member.name)).toBeTruthy();
+    }
+    expect(screen.getByText('BS')).toBeTruthy();
+
+    // Verify full-body portraits use object-contain and cropped portraits use custom objectPosition
+    const harshiniImg = screen.getByAltText(/P\. Harshini Padmavathi/i);
+    expect(harshiniImg.className).toContain('object-contain');
+    const mohitImg = screen.getByAltText(/Mohit/i) as HTMLImageElement;
+    expect(mohitImg.className).toContain('object-cover');
+    expect(mohitImg.style.objectPosition).toBe('50% 72%');
+  });
+
+  it('renders About, Projects, ProjectDetail fallback, and Contact pages', () => {
+    renderAt('/about');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('About Us');
+    expect(screen.getByText('Learn. Build. Grow. Together.')).toBeTruthy();
+    expect(screen.getByText('Our Mission')).toBeTruthy();
+    expect(screen.getByText('Our Vision')).toBeTruthy();
+    cleanup();
+
+    renderAt('/projects');
+    expect(screen.getByText('No published student projects yet')).toBeTruthy();
+    cleanup();
+
+    renderAt('/projects/unknown-project');
+    expect(screen.getByText('Project not found')).toBeTruthy();
+    cleanup();
+
+    renderAt('/contact');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Get in Touch');
+    expect(
+      screen.getAllByText(/Vignan's Institute of Information Technology/i).length
+    ).toBeGreaterThanOrEqual(1);
+  });
+
+  it('filters events interactively and opens EventDetail page', () => {
+    renderAt('/events');
+
+    expect(screen.getByText('Showing 1 event')).toBeTruthy();
+
+    const workshopsTab = screen.getByRole('tab', { name: 'Workshops' });
+    fireEvent.click(workshopsTab);
+    expect(workshopsTab.getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByText('No upcoming Workshops scheduled yet')).toBeTruthy();
+
+    const allTab = screen.getByRole('tab', { name: 'All' });
+    fireEvent.click(allTab);
+    expect(screen.getByText('Showing 1 event')).toBeTruthy();
+
+    const detailsLink = screen.getByRole('link', { name: /View Details/i });
+    fireEvent.click(detailsLink);
+
+    expect(screen.getByText('Session Agenda & Highlights')).toBeTruthy();
+    expect(screen.getByText('Team Introduction')).toBeTruthy();
+    expect(screen.getByText('Community Onboarding')).toBeTruthy();
+  });
+
+  it('renders all 13 team members grouped by team and toggles grouping between Team and Designation', () => {
+    renderAt('/team');
+
+    expect(teamData).toHaveLength(13);
+    expect(screen.getByText('13 Team Entries')).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 2, name: 'Core Leadership' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 2, name: 'Technical Teams' })).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { level: 3, name: /Power Tools & Technical Team/i })
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Web Development Team' })
+    ).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 2, name: 'Management Team' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 2, name: 'Media Team' })).toBeTruthy();
+    expect(screen.getByText('P. Harshini Padmavathi')).toBeTruthy();
+    expect(screen.getByText('G. Preetham Saxon')).toBeTruthy();
+    expect(screen.getByText('B. V. N. Chakradhar Sarma')).toBeTruthy();
+    expect(screen.getByText('Kushal Pureti')).toBeTruthy();
+
+    const teamPhotos = screen.getAllByRole('img') as HTMLImageElement[];
+    expect(teamPhotos).toHaveLength(12);
+    for (const photo of teamPhotos) {
+      expect(photo.getAttribute('src')).toBeTruthy();
+    }
+    expect(screen.getByText('BS')).toBeTruthy();
+
+    const byDesignationBtn = screen.getByRole('button', { name: 'Group by Designation' });
+    fireEvent.click(byDesignationBtn);
+    expect(byDesignationBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('heading', { level: 2, name: 'Power Tools Team' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 2, name: 'Web Development Team' })).toBeTruthy();
+
+    const byTeamBtn = screen.getByRole('button', { name: 'Group by Team' });
+    fireEvent.click(byTeamBtn);
+    expect(byTeamBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('heading', { level: 2, name: 'Core Leadership' })).toBeTruthy();
+  });
+
+  it('toggles FAQ accordion items on Join page and filters Resources with safe external links', () => {
+    renderAt('/join');
+
+    const firstFaqBtn = screen.getByRole('button', {
+      name: /Who is eligible to join the Microsoft Student Learn Club/i,
+    });
+    const secondFaqBtn = screen.getByRole('button', {
+      name: /Is there any membership fee to join MSLC/i,
+    });
+
+    expect(firstFaqBtn.getAttribute('aria-expanded')).toBe('true');
+    expect(secondFaqBtn.getAttribute('aria-expanded')).toBe('false');
+
+    fireEvent.click(secondFaqBtn);
+    expect(firstFaqBtn.getAttribute('aria-expanded')).toBe('false');
+    expect(secondFaqBtn.getAttribute('aria-expanded')).toBe('true');
+    cleanup();
+
+    renderAt('/resources');
+    const azureTab = screen.getByRole('tab', { name: 'Azure / Cloud' });
+    fireEvent.click(azureTab);
+    expect(screen.getByText('2 resources')).toBeTruthy();
+
+    const externalLinks = screen.getAllByRole('link', { name: /Open Resource/i });
+    expect(externalLinks.length).toBe(2);
+    for (const link of externalLinks) {
+      expect(link.getAttribute('target')).toBe('_blank');
+      expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+    }
+  });
+
+  it('opens mobile navigation menu, closes on Escape key, and closes when clicking Join Club', () => {
+    renderAt('/join');
+
+    const toggleBtn = screen.getByRole('button', { name: 'Open menu' });
+    expect(toggleBtn.getAttribute('aria-expanded')).toBe('false');
+
+    fireEvent.click(toggleBtn);
+    const mobileDialog = screen.getByRole('dialog', { name: 'Mobile Navigation' });
+    expect(mobileDialog).toBeTruthy();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name: 'Mobile Navigation' })).toBeNull();
+
+    fireEvent.click(toggleBtn);
+    const reopenedDialog = screen.getByRole('dialog', { name: 'Mobile Navigation' });
+    const mobileJoinLink = reopenedDialog.querySelector('a[href="/join"]') as HTMLAnchorElement;
+    expect(mobileJoinLink).toBeTruthy();
+    fireEvent.click(mobileJoinLink);
+    expect(screen.queryByRole('dialog', { name: 'Mobile Navigation' })).toBeNull();
+  });
+
+  it('handles 404 route cleanly', () => {
+    renderAt('/does-not-exist');
+    expect(screen.getByText('Page not found')).toBeTruthy();
+  });
+
+  it('transitions CountdownTimer in real time from upcoming -> live -> completed', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-11-28T09:29:59+05:30'));
+
+    render(
+      <CountdownTimer
+        startDateTime="2026-11-28T09:30:00+05:30"
+        endDateTime="2026-11-28T12:30:00+05:30"
+      />
+    );
+
+    expect(screen.getByText('01')).toBeTruthy();
+
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(screen.getByText('The inauguration is happening now.')).toBeTruthy();
+
+    act(() => {
+      vi.setSystemTime(new Date('2026-11-28T12:30:00+05:30'));
+      vi.advanceTimersByTime(1000);
+    });
+    expect(screen.getByText('Event completed')).toBeTruthy();
+  });
+});

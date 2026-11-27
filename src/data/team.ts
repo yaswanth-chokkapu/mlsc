@@ -1,0 +1,153 @@
+import { TeamMember } from '../types/content';
+import harshiniPadmavathiImg from '../assets/images/team/01-harshini-padmavathi.webp';
+import preethamSaxonImg from '../assets/images/team/02-preetham-saxon.webp';
+import nHarshiniImg from '../assets/images/team/03-n-harshini.webp';
+import kPranathiImg from '../assets/images/team/05-k-pranathi.webp';
+import bnSuryaImg from '../assets/images/team/06-bn-surya.webp';
+import pavanKumarImg from '../assets/images/team/07-pavan-kumar.webp.jpeg';
+import aTanujaImg from '../assets/images/team/08-a-tanuja.webp';
+import yashwanthImg from '../assets/images/team/09-yashwanth.webp.jpeg';
+import mSiriImg from '../assets/images/team/10-m-siri.webp';
+import riyaChowdaryImg from '../assets/images/team/12-riya-chowdary.webp';
+import mohitImg from '../assets/images/team/13-mohit.webp';
+import kushalPuretiImg from '../assets/images/team/14-kushal-pureti.webp';
+
+export const teamData: TeamMember[] = [
+  {
+    id: 'member-01',
+    name: 'P. Harshini Padmavathi',
+    designation: 'Lead',
+    department: 'CSE-Data Science',
+    team: 'Core Leadership',
+    image: harshiniPadmavathiImg,
+    imageFit: 'contain',
+    displayOrder: 1,
+  },
+  {
+    id: 'member-02',
+    name: 'G. Preetham Saxon',
+    designation: 'Co-Lead',
+    department: 'CSE',
+    team: 'Core Leadership',
+    image: preethamSaxonImg,
+    imageFit: 'cover',
+    imagePosition: '50% 18%',
+    displayOrder: 2,
+  },
+  {
+    id: 'member-03',
+    name: 'N. Harshini',
+    designation: 'Power Tools Team',
+    department: 'CSE-Data Science',
+    team: 'Technical Teams',
+    image: nHarshiniImg,
+    imageFit: 'cover',
+    imagePosition: '50% 24%',
+    displayOrder: 3,
+  },
+  {
+    id: 'member-05',
+    name: 'K. Pranathi',
+    designation: 'Technical Team',
+    team: 'Technical Teams',
+    image: kPranathiImg,
+    imageFit: 'cover',
+    imagePosition: '50% 48%',
+    displayOrder: 5,
+  },
+  {
+    id: 'member-06',
+    name: 'B. N. Surya',
+    designation: 'Technical Team',
+    department: 'CSE',
+    team: 'Technical Teams',
+    image: bnSuryaImg,
+    imageFit: 'cover',
+    imagePosition: '50% 22%',
+    displayOrder: 6,
+  },
+  {
+    id: 'member-07',
+    name: 'B. Pavan Kumar',
+    designation: 'Web Development Team',
+    department: 'CSE',
+    team: 'Technical Teams',
+    image: pavanKumarImg,
+    imageFit: 'cover',
+    imagePosition: '50% 15%',
+    displayOrder: 7,
+  },
+  {
+    id: 'member-08',
+    name: 'A. Tanuja',
+    designation: 'Web Development Team',
+    department: 'CSE',
+    team: 'Technical Teams',
+    image: aTanujaImg,
+    imageFit: 'cover',
+    imagePosition: '50% 58%',
+    displayOrder: 8,
+  },
+  {
+    id: 'member-09',
+    name: 'Ch. Yashwanth',
+    designation: 'Web Development Team',
+    department: 'CSE',
+    team: 'Technical Teams',
+    image: yashwanthImg,
+    imageFit: 'cover',
+    imagePosition: '50% 8%',
+    displayOrder: 9,
+  },
+  {
+    id: 'member-10',
+    name: 'M. Siri',
+    designation: 'Management Team',
+    department: 'CSE',
+    team: 'Management Team',
+    image: mSiriImg,
+    imageFit: 'cover',
+    imagePosition: '50% 15%',
+    displayOrder: 10,
+  },
+  {
+    id: 'member-11',
+    name: 'B. V. N. Chakradhar Sarma',
+    designation: 'Management Team',
+    department: 'CSE',
+    team: 'Management Team',
+    displayOrder: 11,
+  },
+  {
+    id: 'member-12',
+    name: 'Riya Chowdary',
+    designation: 'Management Team',
+    department: 'CSE',
+    team: 'Management Team',
+    image: riyaChowdaryImg,
+    imageFit: 'contain',
+    displayOrder: 12,
+  },
+  {
+    id: 'member-13',
+    name: 'Mohit',
+    designation: 'Media Team',
+    department: 'CSE',
+    team: 'Media Team',
+    image: mohitImg,
+    imageFit: 'cover',
+    imagePosition: '50% 72%',
+    displayOrder: 13,
+  },
+  {
+    id: 'member-14',
+    name: 'Kushal Pureti',
+    designation: 'Media Team',
+    department: 'CSE',
+    team: 'Media Team',
+    image: kushalPuretiImg,
+    imageFit: 'cover',
+    imagePosition: '50% 22%',
+    displayOrder: 14,
+  },
+];
