@@ -44,7 +44,7 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: /More Than a Club\.\s*A Learning Community\./i,
+        name: /More Than a Community\.\s*A Learning Community\./i,
       })
     ).toBeTruthy();
     expect(screen.getAllByText(eventsData[0].venue).length).toBeGreaterThanOrEqual(1);
@@ -55,7 +55,7 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
       expect(img.getAttribute('src')).toBeTruthy();
     }
 
-    expect(document.title).toContain('Home | Microsoft Student Learn Club');
+    expect(document.title).toContain('Home | Microsoft Student Learn Community');
     expect(screen.getByRole('link', { name: /Skip to main content/i })).toBeTruthy();
 
     // Verify mlsc-logo1-updated.png is rendered transparently across header, hero, technology strip, join banner, and footer
@@ -188,7 +188,7 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
     renderAt('/join');
 
     const firstFaqBtn = screen.getByRole('button', {
-      name: /Who is eligible to join the Microsoft Student Learn Club/i,
+      name: /Who is eligible to join the Microsoft Student Learn Community/i,
     });
     const secondFaqBtn = screen.getByRole('button', {
       name: /Is there any membership fee to join MSLC/i,
@@ -215,7 +215,7 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
     }
   });
 
-  it('opens mobile navigation menu, closes on Escape key, and closes when clicking Join Club', () => {
+  it('opens mobile navigation menu, closes on Escape key, and closes when clicking Join Community', () => {
     renderAt('/join');
 
     const toggleBtn = screen.getByRole('button', { name: 'Open menu' });

@@ -1,4 +1,4 @@
-import { ClubLogo } from '../ui/ClubLogo';
+import { CommunityLogo } from '../ui/CommunityLogo';
 import { PageContainer } from '../layout/PageContainer';
 
 const domains = ['CLOUD', 'WEB', 'DATA', 'DEVELOPMENT', 'DESIGN'];
@@ -13,7 +13,7 @@ export function TechnologyStrip() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <div className="inline-flex items-center gap-2.5 pr-2">
-              <ClubLogo size="sm" />
+              <CommunityLogo size="sm" />
               <span className="text-xs sm:text-[13px] font-extrabold tracking-[0.14em] text-ink uppercase">
                 AI / ML
               </span>

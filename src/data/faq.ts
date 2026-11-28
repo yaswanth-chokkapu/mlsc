@@ -3,7 +3,7 @@ import { FAQItem } from '../types/content';
 export const faqData: FAQItem[] = [
   {
     id: 'faq-who-can-join',
-    question: 'Who is eligible to join the Microsoft Student Learn Club at VIIT?',
+    question: 'Who is eligible to join the Microsoft Student Learn Community at VIIT?',
     answer:
       'All students enrolled at Vignan’s Institute of Information Technology (VIIT) across any department or academic year who are eager to learn, build projects, and collaborate with peers can join.',
   },
@@ -11,7 +11,7 @@ export const faqData: FAQItem[] = [
     id: 'faq-fee',
     question: 'Is there any membership fee to join MSLC?',
     answer:
-      'No. Club membership, study jams, workshops, and community onboarding sessions are open to VIIT students free of charge.',
+      'No. Community membership, study jams, workshops, and community onboarding sessions are open to VIIT students free of charge.',
   },
   {
     id: 'faq-prior-experience',
@@ -23,11 +23,11 @@ export const faqData: FAQItem[] = [
     id: 'faq-activities',
     question: 'What activities does MSLC organize during the academic term?',
     answer:
-      'The club hosts hands-on technical workshops, hackathons, peer study jams, industry tech talks, and collaborative student project sprints.',
+      'The Community hosts hands-on technical workshops, hackathons, peer study jams, industry tech talks, and collaborative student project sprints.',
   },
   {
     id: 'faq-contribute',
-    question: 'How can I contribute to club projects or domain teams?',
+    question: 'How can I contribute to Community projects or domain teams?',
     answer:
       'Attend the Inaugural Session and community onboarding, join upcoming study jams, and connect with our Core Leadership or Domain Leads to get involved in active initiatives.',
   },

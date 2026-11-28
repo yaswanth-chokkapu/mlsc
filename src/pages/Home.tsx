@@ -71,7 +71,7 @@ export function Home() {
   return (
     <PageLayout
       title="Home"
-      description="Microsoft Student Learn Club (MSLC) at VIIT, Visakhapatnam — Learn. Build. Create."
+      description="Microsoft Student Learn Community (MSLC) at VIIT, Visakhapatnam — Learn. Build. Create."
     >
       <HeroSection />
       <TechnologyStrip />
@@ -81,7 +81,7 @@ export function Home() {
         <PageContainer>
           <SectionHeading
             eyebrow="01 — What We Do"
-            title="More Than a Club."
+            title="More Than a Community."
             accentTitle="A Learning Community."
             description="Workshops, hackathons, and events to help you grow in tech."
             actionLabel="Explore All"
@@ -90,9 +90,8 @@ export function Home() {
 
           <div
             ref={whatWeDoReveal.ref}
-            className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 reveal-stagger ${
-              whatWeDoReveal.revealed ? 'revealed' : ''
-            }`}
+            className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 reveal-stagger ${whatWeDoReveal.revealed ? 'revealed' : ''
+              }`}
           >
             {activities.map((activity) => (
               <ActivityCard key={activity.title} {...activity} />
@@ -137,7 +136,7 @@ export function Home() {
               <EmptyState
                 icon={<Calendar className="w-6 h-6" aria-hidden="true" />}
                 title="New events will be announced soon"
-                description="Our team is scheduling upcoming workshops and study jams for the 2026–27 term. Check back shortly or join the club for updates."
+                description="Our team is scheduling upcoming workshops and study jams for the 2026–27 term. Check back shortly or join the Community for updates."
                 actionLabel="Browse Events Page"
                 actionTo="/events"
               />
@@ -172,7 +171,7 @@ export function Home() {
               <EmptyState
                 icon={<Layers className="w-6 h-6" aria-hidden="true" />}
                 title="Student projects showcase launching soon"
-                description="Verified club projects built by MSLC VIIT members during the 2026–27 term will be published here once approved."
+                description="Verified Community projects built by MSLC VIIT members during the 2026–27 term will be published here once approved."
                 actionLabel="Explore Projects"
                 actionTo="/projects"
               />
@@ -187,7 +186,7 @@ export function Home() {
           <SectionHeading
             eyebrow="04 — Our Team"
             title="Meet the Team"
-            description="All 13 student leaders and domain team members driving the Microsoft Student Learn Club at VIIT."
+            description="All 13 student leaders and domain team members driving the Microsoft Student Learn Community at VIIT."
             actionLabel="Explore Team"
             actionTo="/team"
             className="mb-6"
@@ -200,17 +199,15 @@ export function Home() {
             {teamSections.map((section) => (
               <div
                 key={section.title}
-                className={`rounded-card border p-4 sm:p-5 ${
-                  section.featured
+                className={`rounded-card border p-4 sm:p-5 ${section.featured
                     ? 'bg-[#07447f] text-white border-[#0c4a87]'
                     : 'bg-warm-white/55 text-ink border-[#dce3ec]'
-                }`}
+                  }`}
               >
                 <div className="flex flex-wrap items-center justify-center gap-2.5 mb-4 text-center">
                   <h3
-                    className={`text-base sm:text-lg font-bold tracking-tight ${
-                      section.featured ? 'text-white' : 'text-ink'
-                    }`}
+                    className={`text-base sm:text-lg font-bold tracking-tight ${section.featured ? 'text-white' : 'text-ink'
+                      }`}
                   >
                     {section.title}
                   </h3>

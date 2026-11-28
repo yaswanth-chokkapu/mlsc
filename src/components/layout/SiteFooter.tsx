@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ExternalLink, Mail, MapPin } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
-import { ClubLogo } from '../ui/ClubLogo';
+import { CommunityLogo } from '../ui/CommunityLogo';
 import { PageContainer } from './PageContainer';
 
 export function SiteFooter() {
@@ -11,9 +11,9 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="lg:col-span-2 space-y-3">
             <Link to="/" className="inline-flex items-center gap-2.5">
-              <ClubLogo size="md" />
+              <CommunityLogo size="md" />
               <div>
-                <p className="text-base font-bold text-white">{siteConfig.clubName}</p>
+                <p className="text-base font-bold text-white">{siteConfig.CommunityName}</p>
                 <p className="text-xs text-light-blue">{siteConfig.organizationLine}</p>
               </div>
             </Link>
@@ -61,7 +61,7 @@ export function SiteFooter() {
                 </a>
               ) : (
                 <p className="text-xs text-light-blue/85 leading-relaxed">
-                  Official email and social handles will be published once confirmed by club
+                  Official email and social handles will be published once confirmed by Community
                   leadership. See the{' '}
                   <Link to="/contact" className="underline text-ms-yellow hover:text-white">
                     Contact page
@@ -93,7 +93,7 @@ export function SiteFooter() {
 
         <div className="mt-8 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-light-blue/85">
           <p>
-            © 2026–27 {siteConfig.clubName} • {siteConfig.institution}
+            © 2026–27 {siteConfig.CommunityName} • {siteConfig.institution}
           </p>
           <p>{siteConfig.term}</p>
         </div>

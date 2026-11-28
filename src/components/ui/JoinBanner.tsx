@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { Button } from '../ui/Button';
-import { ClubLogo } from '../ui/ClubLogo';
+import { CommunityLogo } from '../ui/CommunityLogo';
 import { PageContainer } from '../layout/PageContainer';
 import { JoinCommunityModal } from '../community/JoinCommunityModal';
 
@@ -12,7 +12,7 @@ interface JoinBannerProps {
 
 export function JoinBanner({
   title = 'Be a part of something bigger.',
-  description = 'Join the Microsoft Student Learn Club at VIIT and shape your future.',
+  description = 'Join the Microsoft Student Learn Community at VIIT and shape your future.',
 }: JoinBannerProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -23,7 +23,7 @@ export function JoinBanner({
           <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-4 max-w-2xl">
               <div className="hidden sm:flex shrink-0">
-                <ClubLogo size="md" />
+                <CommunityLogo size="md" />
               </div>
               <div>
                 <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">

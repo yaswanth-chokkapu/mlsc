@@ -48,7 +48,7 @@ export function Team() {
   return (
     <PageLayout
       title="Team"
-      description="Meet the student leaders and domain teams of the Microsoft Student Learn Club at VIIT, Visakhapatnam."
+      description="Meet the student leaders and domain teams of the Microsoft Student Learn Community at VIIT, Visakhapatnam."
     >
       <PageHeader
         eyebrow="05 — Our Team"
@@ -78,11 +78,10 @@ export function Team() {
                 type="button"
                 onClick={() => setGroupBy('team')}
                 aria-pressed={groupBy === 'team'}
-                className={`px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-colors ${
-                  groupBy === 'team'
+                className={`px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-colors ${groupBy === 'team'
                     ? 'bg-navy text-white'
                     : 'text-ink hover:bg-light-blue/60'
-                }`}
+                  }`}
               >
                 Group by Team
               </button>
@@ -90,11 +89,10 @@ export function Team() {
                 type="button"
                 onClick={() => setGroupBy('designation')}
                 aria-pressed={groupBy === 'designation'}
-                className={`px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-colors ${
-                  groupBy === 'designation'
+                className={`px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-colors ${groupBy === 'designation'
                     ? 'bg-navy text-white'
                     : 'text-ink hover:bg-light-blue/60'
-                }`}
+                  }`}
               >
                 Group by Designation
               </button>
@@ -121,13 +119,12 @@ export function Team() {
               <section
                 key={section.heading}
                 aria-labelledby={`team-section-${index}`}
-                className={`py-12 sm:py-16 border-b ${
-                  isDarkBand
+                className={`py-12 sm:py-16 border-b ${isDarkBand
                     ? 'bg-[#07447f] text-white border-[#0f5497]'
                     : section.heading === 'Media Team'
-                    ? 'bg-white text-ink border-[#dce3ec]'
-                    : 'bg-warm-white text-ink border-[#e2ddd6]'
-                }`}
+                      ? 'bg-white text-ink border-[#dce3ec]'
+                      : 'bg-warm-white text-ink border-[#e2ddd6]'
+                  }`}
               >
                 <PageContainer className="space-y-8">
                   <div className="text-center max-w-2xl mx-auto">
@@ -140,16 +137,14 @@ export function Team() {
                     </Badge>
                     <h2
                       id={`team-section-${index}`}
-                      className={`text-2xl sm:text-3xl font-bold tracking-tight ${
-                        isDarkBand ? 'text-white' : 'text-ink'
-                      }`}
+                      className={`text-2xl sm:text-3xl font-bold tracking-tight ${isDarkBand ? 'text-white' : 'text-ink'
+                        }`}
                     >
                       {section.heading}
                     </h2>
                     <p
-                      className={`mt-2 text-sm sm:text-base ${
-                        isDarkBand ? 'text-light-blue' : 'text-muted'
-                      }`}
+                      className={`mt-2 text-sm sm:text-base ${isDarkBand ? 'text-light-blue' : 'text-muted'
+                        }`}
                     >
                       {section.description}
                     </p>

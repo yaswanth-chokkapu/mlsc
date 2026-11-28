@@ -13,12 +13,12 @@ export function Contact() {
   return (
     <PageLayout
       title="Contact"
-      description="Contact details, campus location, social links, and collaboration information for the Microsoft Student Learn Club at VIIT, Visakhapatnam."
+      description="Contact details, campus location, social links, and collaboration information for the Microsoft Student Learn Community at VIIT, Visakhapatnam."
     >
       <PageHeader
         eyebrow="Contact"
         title="Get in Touch"
-        description="Connect with the Microsoft Student Learn Club at VIIT for student inquiries, speaker sessions, and campus collaborations."
+        description="Connect with the Microsoft Student Learn Community at VIIT for student inquiries, speaker sessions, and campus collaborations."
       />
 
       <section className="py-12 sm:py-16 bg-warm-white">
@@ -38,7 +38,7 @@ export function Contact() {
                 </a>
               ) : (
                 <p className="mt-2 text-sm text-muted leading-relaxed">
-                  Official club email address is pending organizer confirmation and will be
+                  Official Community email address is pending organizer confirmation and will be
                   published here once verified.
                 </p>
               )}
@@ -68,7 +68,7 @@ export function Contact() {
               ) : (
                 <p className="mt-2 text-sm text-muted leading-relaxed">
                   Verified social media handles (LinkedIn, GitHub, Instagram) will be added once
-                  confirmed by the club leadership.
+                  confirmed by the Community leadership.
                 </p>
               )}
             </Card>
@@ -94,7 +94,7 @@ export function Contact() {
                 </h2>
                 <p className="text-sm sm:text-base text-muted leading-relaxed">
                   Interested in hosting a technical workshop, mentoring a hackathon team, or
-                  collaborating with student clubs at VIIT? Reach out through our Core
+                  collaborating with student Communitys at VIIT? Reach out through our Core
                   Leadership listed on the{' '}
                   <Link to="/team" className="text-azure font-semibold hover:underline">
                     Team page
@@ -112,7 +112,7 @@ export function Contact() {
                   <p className="inline-flex items-center gap-1.5 text-xs font-medium text-navy bg-light-blue/60 px-3 py-1.5 rounded-md mt-2">
                     <Info className="w-3.5 h-3.5 text-azure shrink-0" aria-hidden="true" />
                     <span>
-                      Official email and social handles will appear here once confirmed by club
+                      Official email and social handles will appear here once confirmed by Community
                       leadership.
                     </span>
                   </p>

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
-import { ClubLogo } from '../ui/ClubLogo';
+import { CommunityLogo } from '../ui/CommunityLogo';
 import { Button } from '../ui/Button';
 import { PageContainer } from './PageContainer';
 import { MobileMenu } from './MobileMenu';
@@ -22,15 +22,15 @@ export function SiteHeader() {
           <Link
             to="/"
             className="flex items-center gap-3 min-w-0 group"
-            aria-label="Microsoft Student Learn Club Home"
+            aria-label="Microsoft Student Learn Community Home"
           >
-            <ClubLogo size="md" />
+            <CommunityLogo size="md" />
             <div className="leading-tight truncate">
               <span className="block text-sm font-bold text-white tracking-tight">
                 Microsoft
               </span>
               <span className="block text-xs sm:text-[13px] font-medium text-light-blue truncate group-hover:text-ms-yellow transition-colors">
-                Student Learn Club
+                Student Learn Community
               </span>
             </div>
           </Link>
@@ -56,7 +56,7 @@ export function SiteHeader() {
 
             <div className="ml-3 pl-3 border-l border-white/15">
               <Button to="/join" variant="primary" size="sm" className="px-4 py-2 font-bold">
-                <span>Join Club</span>
+                <span>Join Community</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Button>
             </div>
@@ -64,7 +64,7 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-2 lg:hidden">
             <Button to="/join" variant="primary" size="sm" className="hidden sm:inline-flex font-bold">
-              <span>Join Club</span>
+              <span>Join Community</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Button>
             <button

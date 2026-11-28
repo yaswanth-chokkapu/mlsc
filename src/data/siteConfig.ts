@@ -9,7 +9,7 @@ export interface SocialLinkItem {
 }
 
 export const siteConfig = {
-  clubName: 'Microsoft Student Learn Club',
+  CommunityName: 'Microsoft Student Learn Community',
   shortName: 'MSLC VIIT',
   organizationLine: 'Microsoft Learn Student Community (VIIT)',
   institution: "Vignan's Institute of Information Technology (Autonomous)",
@@ -17,7 +17,7 @@ export const siteConfig = {
   term: 'New Term 2026–27',
   description:
     'A student community at VIIT for exploring Microsoft technologies, building real-world solutions, and growing together through hands-on learning.',
-  // Configurable verified external registration URL (leave empty until confirmed by club leads)
+  // Configurable verified external registration URL (leave empty until confirmed by Community leads)
   registrationUrl: '',
   // Official community WhatsApp invite link and scanner
   communityInviteUrl: 'https://chat.whatsapp.com/EceqUfUjh1R9hz247BhF22',
@@ -39,7 +39,7 @@ export const siteConfig = {
     { label: 'Events', to: '/events' },
     { label: 'Projects', to: '/projects' },
     { label: 'Team', to: '/team' },
-    { label: 'Join Club', to: '/join' },
+    { label: 'Join Community', to: '/join' },
     { label: 'Resources', to: '/resources' },
     { label: 'Contact', to: '/contact' },
   ] as NavLinkItem[],

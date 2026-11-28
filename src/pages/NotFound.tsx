@@ -9,7 +9,7 @@ export function NotFound() {
         <PageContainer>
           <EmptyState
             title="Page not found"
-            description="The page you requested does not exist on the Microsoft Student Learn Club website."
+            description="The page you requested does not exist on the Microsoft Student Learn Community website."
             actionLabel="Return to Home"
             actionTo="/"
           />

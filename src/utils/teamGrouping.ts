@@ -9,7 +9,7 @@ export const TEAM_GROUP_ORDER: TeamGroup[] = [
 
 export const TEAM_DESCRIPTIONS: Record<TeamGroup, string> = {
   'Core Leadership':
-    'Student leads guiding club strategy, campus initiatives, and community growth.',
+    'Student leads guiding Community strategy, campus initiatives, and community growth.',
   'Technical Teams':
     'Power Tools, Technical, and Web Development contributors driving hands-on workshops and projects.',
   'Management Team':
@@ -86,7 +86,7 @@ export function buildHomepageTeamSections(members: TeamMember[]): HomepageTeamSe
     },
     {
       title: 'Web Development Team',
-      subtitle: 'Web engineers building and maintaining club web experiences.',
+      subtitle: 'Web engineers building and maintaining Community web experiences.',
       members: webDevelopment,
     },
     {

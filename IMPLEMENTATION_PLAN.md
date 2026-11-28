@@ -1,6 +1,6 @@
 # MSLC Website — Implementation Plan
 
-**Project:** Microsoft Student Learn Club (MSLC) Website — VIIT, Visakhapatnam  
+**Project:** Microsoft Student Learn Community (MSLC) Website — VIIT, Visakhapatnam  
 **SRS Reference:** `MSLC_Website_SRS_Antigravity.pdf` (v1.0, 27 November 2026)  
 **Target Workspace:** `c:\Users\yaswa\Downloads\mlsc`
 
@@ -9,12 +9,12 @@
 ## 1. Purpose, Audience & Design Direction
 
 ### Purpose & Vision
-Build a welcoming, blue-first, flat-UI campus developer community website for Microsoft Student Learn Club (VIIT) that introduces the club within the first screen, promotes the Inaugural Session (with poster and live `Asia/Kolkata` countdown) and upcoming events, showcases student projects, presents approved team organizers, provides learning resources, and guides students to join.
+Build a welcoming, blue-first, flat-UI campus developer community website for Microsoft Student Learn Community (VIIT) that introduces the Community within the first screen, promotes the Inaugural Session (with poster and live `Asia/Kolkata` countdown) and upcoming events, showcases student projects, presents approved team organizers, provides learning resources, and guides students to join.
 
 ### Target Audience
-1. VIIT students interested in learning Microsoft technologies, attending events, and joining the club
-2. Club organizers and student leadership
-3. Visitors and collaborators exploring club projects, team, and contact details
+1. VIIT students interested in learning Microsoft technologies, attending events, and joining the Community
+2. Community organizers and student leadership
+3. Visitors and collaborators exploring Community projects, team, and contact details
 4. Developers maintaining the site via centralized typed data files
 
 ### Design System Specification (SRS Section 4 & Appendix A)
@@ -27,7 +27,7 @@ Build a welcoming, blue-first, flat-UI campus developer community website for Mi
   | `--color-light-blue` | `#DCEBFA` | Soft backgrounds, section eyebrow pills, badges |
   | `--color-warm-white` | `#F4F1ED` | Main page content background and subtle cards |
   | `--color-white` | `#FFFFFF` | Forms, elevated content panels, Team/Event/Project cards |
-  | `--color-ms-yellow` | `#FFB900` | Primary CTA buttons (`Join Club`, `Explore Events`, `Join Now`), Hackathons accent |
+  | `--color-ms-yellow` | `#FFB900` | Primary CTA buttons (`Join Community`, `Explore Events`, `Join Now`), Hackathons accent |
   | `--color-ms-green` | `#7FBA00` | Study Jams accent, success states |
   | `--color-ms-red` | `#F25022` | Occasional event accent, Tech Talks accent |
   | `--color-ink` | `#18283A` | Primary body text on light surfaces and text on yellow CTAs |
@@ -49,25 +49,25 @@ All 10 SRS routes will be implemented cleanly:
 ### 2.1 Home Page (`/`)
 | Order | Section | Layout & Content | Interactions & Data |
 | --- | --- | --- | --- |
-| 1 | **Header** | Deep blue `#063D73` bar; left brand mark + `Microsoft Student Learn Club`; right links (`About`, `Events`, `Projects`, `Team`) + yellow `Join Club →` CTA; mobile hamburger menu | Keyboard accessible, focus ring, mobile drawer toggle & `Escape` to close |
-| 2 | **Hero Section** | Deep blue `#063D73` split layout. Left: stacked `Learn. Build. Create.` (confirm casing), short intro (*"A student community for exploring Microsoft technologies and building real-world solutions."*), yellow `Explore Events →` + white `Join the Club` buttons. Right: flat tilted laptop/Microsoft-color artwork with subtle geometric square accents | CTAs navigate to `/events` and `/join` |
+| 1 | **Header** | Deep blue `#063D73` bar; left brand mark + `Microsoft Student Learn Community`; right links (`About`, `Events`, `Projects`, `Team`) + yellow `Join Community →` CTA; mobile hamburger menu | Keyboard accessible, focus ring, mobile drawer toggle & `Escape` to close |
+| 2 | **Hero Section** | Deep blue `#063D73` split layout. Left: stacked `Learn. Build. Create.` (confirm casing), short intro (*"A student community for exploring Microsoft technologies and building real-world solutions."*), yellow `Explore Events →` + white `Join the Community` buttons. Right: flat tilted laptop/Microsoft-color artwork with subtle geometric square accents | CTAs navigate to `/events` and `/join` |
 | 3 | **Technology Strip** | Clean white/light strip listing `AI / ML • CLOUD • WEB • DATA • DEVELOPMENT • DESIGN` bounded by subtle 4-color grid icons | Static centered strip on desktop/mobile or slow accessible marquee respecting `prefers-reduced-motion` |
-| 4 | **What We Do** | Eyebrow `01 — WHAT WE DO`, heading `"More Than a Club. A Learning Community."`, `Explore All →` link to `/about`. 4-column desktop / 2-column tablet / 1-column mobile cards: **Workshops** (`#1476BE`), **Hackathons** (`#FFB900` with dark ink text), **Study Jams** (`#7FBA00`), **Tech Talks** (`#F25022`). Optional Open Source / Community highlight | Consistent vector icons (Lucide, no emojis); cards link to `/events?category=...` or `/about` |
+| 4 | **What We Do** | Eyebrow `01 — WHAT WE DO`, heading `"More Than a Community. A Learning Community."`, `Explore All →` link to `/about`. 4-column desktop / 2-column tablet / 1-column mobile cards: **Workshops** (`#1476BE`), **Hackathons** (`#FFB900` with dark ink text), **Study Jams** (`#7FBA00`), **Tech Talks** (`#F25022`). Optional Open Source / Community highlight | Consistent vector icons (Lucide, no emojis); cards link to `/events?category=...` or `/about` |
 | 5 | **Inauguration Spotlight** | Highlighted panel featuring the supplied **Inauguration Poster** preview on one side (without cropping text) and transcribed details on the other: *Inaugural Session — Interaction with the New Team*, *New Term 2026–27*, *28 November 2026 (Saturday)*, *9:30 AM – 12:30 PM*, *Vikram Sarabhai Hall, VIIT*, session highlights, **CountdownTimer**, and `View Event →` link | Live 1-second `Asia/Kolkata` countdown (`2026-11-28T09:30:00+05:30` to `12:30:00+05:30`); switches to `"The inauguration is happening now."` during session and `"Event completed"` after `12:30 PM IST` |
 | 6 | **Upcoming Events Preview** | Eyebrow `02 — UPCOMING EVENTS`, heading `"What's Next?"`, `View Calendar →` link to `/events`. Asymmetric split: featured upcoming event card + compact list of next upcoming events (from `events.ts`, excluding sample fakes) | Graceful empty state if no additional future events are confirmed beyond the inauguration |
-| 7 | **Projects Preview** | Eyebrow + heading, `View Projects →` link, 2–3 `ProjectCard` grid | Renders approved projects from `projects.ts`; shows a clear empty/coming-soon state if no verified club projects are ready yet |
+| 7 | **Projects Preview** | Eyebrow + heading, `View Projects →` link, 2–3 `ProjectCard` grid | Renders approved projects from `projects.ts`; shows a clear empty/coming-soon state if no verified Community projects are ready yet |
 | 8 | **Team Preview** | Eyebrow + heading, `Meet the Team →` link, selected approved `TeamMemberCard` grid | Renders only approved members from `team.ts` (never sample mockup names) |
 | 9 | **Join Banner** | Deep blue `#063D73` full-width contained banner: 4-square Microsoft mark, `"Be a part of something bigger."`, short invite, yellow `Join Now →` button | Links to `/join` (or verified registration destination) |
-| 10 | **Footer** | Deep blue `#063D73` footer: club name & summary, quick links (including `Resources` and `Contact`), verified email & social links, VIIT attribution, copyright/academic term | Safe `rel="noopener noreferrer"` on all external links |
+| 10 | **Footer** | Deep blue `#063D73` footer: Community name & summary, quick links (including `Resources` and `Contact`), verified email & social links, VIIT attribution, copyright/academic term | Safe `rel="noopener noreferrer"` on all external links |
 
 ### 2.2 About Page (`/about`)
 - **Sections:**
   1. `About` hero header (deep blue band with `03 — ABOUT` eyebrow, `"About Us"` / `"Learn. Build. Grow. Together."`, summary)
-  2. Club Overview + Mission & Vision two-column cards (white/warm-white panels with subtle borders)
+  2. Community Overview + Mission & Vision two-column cards (white/warm-white panels with subtle borders)
   3. Learning & Building Approach (peer learning, hands-on workshops, building real campus/community solutions)
   4. Technology Domains & Activities grid (AI/ML, Cloud/Azure, Web, Data, App Development, Design + Workshops, Hackathons, Study Jams, Tech Talks, Open Source)
   5. Community Values & `JoinBanner` CTA
-- **Content Rule:** Confirm official mission/vision statements with club leads before final release.
+- **Content Rule:** Confirm official mission/vision statements with Community leads before final release.
 
 ### 2.3 Events Page (`/events`) & Event Details (`/events/:slug`)
 - **Events Page (`/events`):**
@@ -89,7 +89,7 @@ All 10 SRS routes will be implemented cleanly:
   - Header (`04 — PROJECTS`, `"Projects"`, `"Ideas built. Solutions shipped."`)
   - Optional category filter bar (e.g., `All`, `Web`, `AI/ML`, `Cloud`, `App`)
   - Responsive 2–3 column `ProjectCard` grid: thumbnail (16:9 / clean `object-cover` with fallback), title, concise summary, technology `DomainTag` chips, `View Project →` link
-  - **Empty State (FR-13 & Section 5.4):** Since no confirmed club projects are supplied yet, render an informative empty state (*"Student projects from the 2026–27 term will be showcased here soon."*) rather than publishing mockup projects (`Campus Companion`, `Study Tracker`) as real club work.
+  - **Empty State (FR-13 & Section 5.4):** Since no confirmed Community projects are supplied yet, render an informative empty state (*"Student projects from the 2026–27 term will be showcased here soon."*) rather than publishing mockup projects (`Campus Companion`, `Study Tracker`) as real Community work.
 - **Project Details Page (`/projects/:slug`):**
   - Breadcrumb back to `/projects`
   - Project header, category badge, screenshot/gallery
@@ -110,7 +110,7 @@ All 10 SRS routes will be implemented cleanly:
   - 3-step Joining Process (`Apply` → `Attend Onboarding / Orientation` → `Start Building`)
   - **Registration Path (Open Decision aware):**
     - *Option A (External Form):* Primary yellow CTA button opening the verified Microsoft Form / Google Form URL in a new tab (`rel="noopener noreferrer"`).
-    - *Option B (In-App Form):* Clean white form card with optional/validated fields from SRS 5.6 (`Name`, `College Email`, `Branch`, `Year`, `Area of Interest`, `GitHub/LinkedIn Profile URL`), client-side validation, loading, success, and error states wired to a verified club-approved endpoint (no fake backend).
+    - *Option B (In-App Form):* Clean white form card with optional/validated fields from SRS 5.6 (`Name`, `College Email`, `Branch`, `Year`, `Area of Interest`, `GitHub/LinkedIn Profile URL`), client-side validation, loading, success, and error states wired to a verified Community-approved endpoint (no fake backend).
     - Until a verified URL/endpoint is provided, render a clearly labeled configuration notice / disabled placeholder state so no unverified link is shipped.
   - `FAQAccordion`: expandable keyboard-accessible Q&A on eligibility, fees (free), prerequisites, and activities.
 
@@ -119,7 +119,7 @@ All 10 SRS routes will be implemented cleanly:
   - Header + category filter or grouped sections: **Web**, **Azure / Cloud**, **AI / ML**, **Git / GitHub**, **App Development**
   - Resource cards showing title, level badge (`Beginner`, `Intermediate`, `Advanced`), short summary, and verified external URL button (`target="_blank" rel="noopener noreferrer"`), with empty-state support per category.
 - **Contact Page (`/contact`):**
-  - Official club email (verified), verified social media handles, campus location (`Vignan's Institute of Information Technology (Autonomous), Duvvada, Visakhapatnam`), and approved collaboration/sponsorship/speaker inquiry instructions.
+  - Official Community email (verified), verified social media handles, campus location (`Vignan's Institute of Information Technology (Autonomous), Duvvada, Visakhapatnam`), and approved collaboration/sponsorship/speaker inquiry instructions.
 
 ---
 
@@ -130,7 +130,7 @@ Proposed folder structure aligned with SRS Section 9.4:
 ```text
 src/
 ├── assets/
-│   ├── images/          # Club/VIIT logos (when supplied), hero laptop SVG/WebP
+│   ├── images/          # Community/VIIT logos (when supplied), hero laptop SVG/WebP
 │   └── posters/         # Inauguration poster image (high-res WebP/PNG)
 ├── components/
 │   ├── layout/
@@ -161,12 +161,12 @@ src/
 │   └── team/
 │       └── TeamMemberCard.tsx
 ├── data/
-│   ├── siteConfig.ts    # Club info, nav, verified links, registration destination
+│   ├── siteConfig.ts    # Community info, nav, verified links, registration destination
 │   ├── events.ts        # Inaugural Session + confirmed future events
 │   ├── projects.ts      # Approved student projects
 │   ├── team.ts          # Approved Core Team & Domain Leads
 │   ├── resources.ts     # Categorized learning resources
-│   └── faq.ts           # Join & club FAQs
+│   └── faq.ts           # Join & Community FAQs
 ├── pages/
 │   ├── Home.tsx
 │   ├── About.tsx
@@ -210,7 +210,7 @@ src/
 
 3. **Data Organization & Content Safety:**
    - All entities typed in `src/types/content.ts`.
-   - Placeholder/sample items must never silently render as real club data; use empty arrays (`[]`) or an explicit `DEV_PLACEHOLDER` build guard if previewing layouts locally during development, and remove/replace before release.
+   - Placeholder/sample items must never silently render as real Community data; use empty arrays (`[]`) or an explicit `DEV_PLACEHOLDER` build guard if previewing layouts locally during development, and remove/replace before release.
 
 4. **Asset & Poster Handling:**
    - Export/store the inauguration poster at `src/assets/posters/inaugural-session-2026.webp` (with PNG/JPG fallback if needed) and render inside an uncropped container (`object-contain`, explicit aspect ratio, readable zoom/view on `/events/:slug`).
@@ -244,7 +244,7 @@ src/
 - **Objective:** Build persistent header, accessible mobile menu, footer, and route shell for all 10 routes.
 - **Components:** `SiteHeader`, `MobileMenu`, `SiteFooter`, `PageLayout`, `NotFound`.
 - **Files:** `src/components/layout/*`, `src/App.tsx`, `src/data/siteConfig.ts`.
-- **Dependencies:** Phase 2 + confirmation on nav links (`Join` + `Join Club` & `Resources`/`Contact` placement) and official logo/brand name.
+- **Dependencies:** Phase 2 + confirmation on nav links (`Join` + `Join Community` & `Resources`/`Contact` placement) and official logo/brand name.
 - **Testing & Completion:** Keyboard Tab/Enter/Escape navigation works; zero horizontal overflow at `320px`, `768px`, `1440px`.
 
 ### Phase 4: Home Page & Inauguration Spotlight / Countdown
@@ -255,7 +255,7 @@ src/
 - **Testing & Completion:** Unit tests for `countdown.ts` covering before-start, exact-start (`09:30 IST`), during-event (`live`), after-end (`12:30 IST` -> `"Event completed"`), and non-IST simulated browser timezones.
 
 ### Phase 5: About Page
-- **Objective:** Build `/about` covering club overview, mission, vision, learning/building approach, tech domains, activities, values, and `JoinBanner`.
+- **Objective:** Build `/about` covering Community overview, mission, vision, learning/building approach, tech domains, activities, values, and `JoinBanner`.
 - **Files:** `src/pages/About.tsx`.
 - **Dependencies:** Phase 3 + confirmed mission/vision copy.
 - **Testing & Completion:** Route loads, responsive grid stacks cleanly, Join CTA navigates properly.
@@ -295,6 +295,6 @@ src/
   - Verify keyboard navigation, visible focus states, alt texts, contrast ratios, and `prefers-reduced-motion`.
   - Add per-page `<title>` and meta descriptions + Open Graph metadata.
   - Optimize images to WebP/AVIF while keeping poster text legible.
-  - Verify zero sample/mockup data remains presented as real club content.
+  - Verify zero sample/mockup data remains presented as real Community content.
   - Cross-browser test on Chrome, Edge, Firefox, and Safari.
 - **Completion Criteria:** 100% of SRS Section 11 QA & Release Acceptance checks pass.

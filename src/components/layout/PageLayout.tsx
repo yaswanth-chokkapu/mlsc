@@ -13,7 +13,7 @@ export function PageLayout({ title, description, children }: PageLayoutProps) {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    document.title = `${title} | Microsoft Student Learn Club — VIIT`;
+    document.title = `${title} | Microsoft Student Learn Community — VIIT`;
     if (description) {
       const meta = document.querySelector('meta[name="description"]');
       if (meta) {

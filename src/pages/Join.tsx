@@ -62,12 +62,12 @@ export function Join() {
 
   return (
     <PageLayout
-      title="Join Club"
-      description="Join the Microsoft Student Learn Club (MSLC) at VIIT, Visakhapatnam. Review eligibility, member benefits, joining steps, and FAQs."
+      title="Join Community"
+      description="Join the Microsoft Student Learn Community (MSLC) at VIIT, Visakhapatnam. Review eligibility, member benefits, joining steps, and FAQs."
     >
       <PageHeader
         eyebrow="Membership"
-        title="Join the Microsoft Student Learn Club"
+        title="Join the Microsoft Student Learn Community"
         description="Open to VIIT students across all branches and years who want to learn, build, and grow with a supportive campus developer community."
       />
 
@@ -117,7 +117,7 @@ export function Join() {
             <SectionHeading
               eyebrow="How to Join"
               title="Three Simple Steps"
-              description="Get started with the Microsoft Student Learn Club for the 2026–27 term."
+              description="Get started with the Microsoft Student Learn Community for the 2026–27 term."
             />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {steps.map((item) => (

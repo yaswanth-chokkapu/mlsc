@@ -77,27 +77,27 @@ Because no application files exist yet, every area below has **0% existing imple
 
 ### Missing Assets & Unverified Content
 - **Standalone Poster Image File:** The inauguration poster is currently embedded inside `MSLC_Website_SRS_Antigravity.pdf` (page 13) and must be provided as a clean high-resolution image or extracted cleanly without losing text legibility.
-- **Official Club & College Logos:** Approved MSLC / Microsoft Learn Student Community logo and VIIT logo files are not in the workspace. (SRS Section 12 explicitly prohibits inaccurate logo recreation.)
+- **Official Community & College Logos:** Approved MSLC / Microsoft Learn Student Community logo and VIIT logo files are not in the workspace. (SRS Section 12 explicitly prohibits inaccurate logo recreation.)
 - **Hero Artwork:** Custom laptop/technology illustration shown in the Appendix A hero mockup is not present as an image or SVG asset.
 - **Team Data & Photos:** Mockup shows placeholder names (`Manoj`, `Sai Teja`, `Harshitha`); SRS Sections 5.5 and 9.2 strictly prohibit using mockup names as real team members. Real approved names, roles, photos, branch/year, and verified social URLs are missing.
-- **Projects Data & Screenshots:** Mockup shows sample projects (`Campus Companion`, `Study Tracker`); SRS Sections 5.4 and 9.2 strictly prohibit publishing sample projects as real club work. Real project metadata, screenshots, GitHub URLs, and live demo URLs are missing.
+- **Projects Data & Screenshots:** Mockup shows sample projects (`Campus Companion`, `Study Tracker`); SRS Sections 5.4 and 9.2 strictly prohibit publishing sample projects as real Community work. Real project metadata, screenshots, GitHub URLs, and live demo URLs are missing.
 - **Future Events Data:** Mockup shows sample future events (`Windows Development Workshop`, `Azure Study Jam`, `Hackathon 2026`); only the Inaugural Session is confirmed.
 - **Join Registration Destination:** No Microsoft Form, Google Form, or backend registration endpoint URL has been provided.
-- **Contact, Social & Resource Links:** Official club email, verified social handles (LinkedIn, GitHub, Instagram, Discord/WhatsApp, etc.), and verified learning resource URLs are missing.
+- **Contact, Social & Resource Links:** Official Community email, verified social handles (LinkedIn, GitHub, Instagram, Discord/WhatsApp, etc.), and verified learning resource URLs are missing.
 
 ---
 
 ## 6. Technical Observations & Potential Conflicts
 
 1. **SRS Assumption vs. Workspace Reality ("Existing Repository"):**
-   - SRS Sections 9.3 and 10 mention *"unless the existing repository uses another framework"*, *"Existing Vercel or club-approved hosting"*, and *"do not overwrite existing work blindly."*
+   - SRS Sections 9.3 and 10 mention *"unless the existing repository uses another framework"*, *"Existing Vercel or Community-approved hosting"*, and *"do not overwrite existing work blindly."*
    - In reality, `c:\Users\yaswa\Downloads\mlsc` contains no existing code. **Clarification needed:** Is there an existing codebase in another folder or GitHub repository that should be cloned here, or should we initialize a fresh React + TypeScript + Vite project in this directory?
 2. **Brand Name Alignment:**
-   - The SRS title and website mockup use **Microsoft Student Learn Club (MSLC)**, while the Inauguration Poster uses **Microsoft Learn Student Community (VIIT)** with the Microsoft Learn Student Ambassador badge.
+   - The SRS title and website mockup use **Microsoft Student Learn Community (MSLC)**, while the Inauguration Poster uses **Microsoft Learn Student Community (VIIT)** with the Microsoft Learn Student Ambassador badge.
 3. **Hero Heading Casing:**
    - SRS Section 4.3 writes `LEARN. BUILD. CREATE.` (uppercase), while SRS Section 5.1 and Appendix A mockup use `Learn. Build. Create.` (title case).
 4. **Header Navigation Links:**
-   - SRS Sections 3.1 and 5.1 specify: `About`, `Events`, `Projects`, `Team`, and `Join Club` button. The Appendix A mockup includes an additional `Join` text link right before the `Join Club →` button.
+   - SRS Sections 3.1 and 5.1 specify: `About`, `Events`, `Projects`, `Team`, and `Join Community` button. The Appendix A mockup includes an additional `Join` text link right before the `Join Community →` button.
 5. **Contrast Rules vs. Mockup Colors:**
    - SRS Section 4.3 mandates strong contrast and explicitly states *"never use small white text on yellow."* On `#FFB900` (Microsoft yellow), dark Ink text (`#18283A`) must be used. White text on `#7FBA00` (green) and `#F25022` (red) in the mockup activity cards should also be verified against WCAG AA contrast ratios; dark ink or darker accessible icon/badge treatments may be needed for small text.
 6. **Inauguration Date Proximity:**

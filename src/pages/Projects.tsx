@@ -25,7 +25,7 @@ export function Projects() {
   return (
     <PageLayout
       title="Projects"
-      description="Explore verified student-built software projects from the Microsoft Student Learn Club at VIIT."
+      description="Explore verified student-built software projects from the Microsoft Student Learn Community at VIIT."
     >
       <PageHeader
         eyebrow="04 — Projects"
@@ -46,11 +46,10 @@ export function Projects() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setSelectedCategory(category)}
-                    className={`px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-md text-xs sm:text-sm font-semibold transition-colors ${
-                      isSelected
+                    className={`px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-md text-xs sm:text-sm font-semibold transition-colors ${isSelected
                         ? 'bg-navy text-white'
                         : 'text-ink hover:bg-light-blue/60'
-                    }`}
+                      }`}
                   >
                     {category}
                   </button>

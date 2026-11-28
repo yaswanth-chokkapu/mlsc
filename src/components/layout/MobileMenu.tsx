@@ -53,10 +53,9 @@ export function MobileMenu({ isOpen, onClose, navItems }: MobileMenuProps) {
             to={item.to}
             onClick={onClose}
             className={({ isActive }) =>
-              `px-3 py-2.5 rounded-btn text-base font-medium transition-colors ${
-                isActive
-                  ? 'bg-azure text-white'
-                  : 'text-light-blue hover:bg-white/10 hover:text-white'
+              `px-3 py-2.5 rounded-btn text-base font-medium transition-colors ${isActive
+                ? 'bg-azure text-white'
+                : 'text-light-blue hover:bg-white/10 hover:text-white'
               }`
             }
           >
@@ -72,7 +71,7 @@ export function MobileMenu({ isOpen, onClose, navItems }: MobileMenuProps) {
             className="w-full"
           >
             <span className="inline-flex items-center gap-2">
-              Join Club <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              Join Community <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </span>
           </Button>
         </div>
