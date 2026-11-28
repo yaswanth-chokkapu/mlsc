@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
-import { MicrosoftMark } from '../ui/MicrosoftMark';
+import { ClubLogo } from '../ui/ClubLogo';
 import { Button } from '../ui/Button';
 import { PageContainer } from './PageContainer';
 import { MobileMenu } from './MobileMenu';
@@ -24,7 +24,7 @@ export function SiteHeader() {
             className="flex items-center gap-3 min-w-0 group"
             aria-label="Microsoft Student Learn Club Home"
           >
-            <MicrosoftMark size="md" />
+            <ClubLogo size="md" />
             <div className="leading-tight truncate">
               <span className="block text-sm font-bold text-white tracking-tight">
                 Microsoft
@@ -44,10 +44,9 @@ export function SiteHeader() {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `px-3 py-1.5 rounded-md text-sm font-medium whitespace-nowrap transition-colors duration-150 ${
-                    isActive
-                      ? 'bg-azure text-white font-semibold shadow-subtle'
-                      : 'text-light-blue/95 hover:text-white hover:bg-white/10'
+                  `px-3 py-1.5 rounded-md text-sm font-medium whitespace-nowrap transition-colors duration-150 ${isActive
+                    ? 'bg-azure text-white font-semibold shadow-subtle'
+                    : 'text-light-blue/95 hover:text-white hover:bg-white/10'
                   }`
                 }
               >

@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Button } from '../ui/Button';
-import { MicrosoftMark } from '../ui/MicrosoftMark';
+import { ClubLogo } from '../ui/ClubLogo';
 import { PageContainer } from '../layout/PageContainer';
 
 interface JoinBannerProps {
@@ -17,8 +17,8 @@ export function JoinBanner({
       <PageContainer className="py-8 sm:py-10">
         <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4 max-w-2xl">
-            <div className="hidden sm:flex p-2.5 rounded-lg bg-white/10 border border-white/15 shrink-0">
-              <MicrosoftMark size="md" />
+            <div className="hidden sm:flex shrink-0">
+              <ClubLogo size="md" />
             </div>
             <div>
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">

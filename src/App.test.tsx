@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { AppRoutes } from './App';
+import { eventsData } from './data/events';
 import { teamData } from './data/team';
 import { CountdownTimer } from './components/events/CountdownTimer';
 
@@ -23,8 +24,8 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
 
   beforeEach(() => {
     window.scrollTo = vi.fn();
-    consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    consoleWarnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => { });
+    consoleWarnSpy = vi.spyOn(console, 'warn').mockImplementation(() => { });
   });
 
   afterEach(() => {
@@ -46,7 +47,7 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
         name: /More Than a Club\.\s*A Learning Community\./i,
       })
     ).toBeTruthy();
-    expect(screen.getAllByText('Vikram Sarabhai Hall, VIIT').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(eventsData[0].venue).length).toBeGreaterThanOrEqual(1);
 
     const posterImgs = screen.getAllByAltText(/Inaugural Session poster/i) as HTMLImageElement[];
     expect(posterImgs.length).toBeGreaterThanOrEqual(1);
@@ -56,6 +57,20 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
 
     expect(document.title).toContain('Home | Microsoft Student Learn Club');
     expect(screen.getByRole('link', { name: /Skip to main content/i })).toBeTruthy();
+
+    // Verify mlsc-logo1-updated.png is rendered transparently across header, hero, technology strip, join banner, and footer
+    const logoImgs = document.querySelectorAll('img[src*="mlsc-logo1-updated"]');
+    expect(logoImgs.length).toBe(5);
+    for (const img of logoImgs) {
+      expect(img.className).not.toContain('bg-white');
+    }
+
+    // Verify mlsc-logo1-updated.png is rendered transparently across header, hero, technology strip, join banner, and footer
+    const logoImgs = document.querySelectorAll('img[src*="mlsc-logo1-updated"]');
+    expect(logoImgs.length).toBe(5);
+    for (const img of logoImgs) {
+      expect(img.className).not.toContain('bg-white');
+    }
 
     // All 13 members must appear directly in the Homepage DOM grouped by team
     expect(screen.getByRole('heading', { level: 3, name: 'Core Leadership' })).toBeTruthy();

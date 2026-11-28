@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ExternalLink, Mail, MapPin } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
-import { MicrosoftMark } from '../ui/MicrosoftMark';
+import { ClubLogo } from '../ui/ClubLogo';
 import { PageContainer } from './PageContainer';
 
 export function SiteFooter() {
@@ -11,7 +11,7 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="lg:col-span-2 space-y-3">
             <Link to="/" className="inline-flex items-center gap-2.5">
-              <MicrosoftMark size="md" />
+              <ClubLogo size="md" />
               <div>
                 <p className="text-base font-bold text-white">{siteConfig.clubName}</p>
                 <p className="text-xs text-light-blue">{siteConfig.organizationLine}</p>

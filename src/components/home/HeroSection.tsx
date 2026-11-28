@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Button } from '../ui/Button';
-import { MicrosoftMark } from '../ui/MicrosoftMark';
+import { ClubLogo } from '../ui/ClubLogo';
 import { PageContainer } from '../layout/PageContainer';
 
 export function HeroSection() {
@@ -83,10 +83,8 @@ export function HeroSection() {
 
               {/* Tilted flat laptop frame matching the hero reference */}
               <div className="relative -rotate-2 bg-[#f1f5f9] border-2 border-white rounded-xl p-2.5 sm:p-4 shadow-card">
-                <div className="bg-navy rounded-lg border border-[#0d4d8c] py-8 sm:py-14 px-4 sm:px-6 flex flex-col items-center justify-center text-center">
-                  <div className="p-3 bg-white/5 rounded-lg border border-white/10">
-                    <MicrosoftMark size="lg" />
-                  </div>
+                <div className="bg-navy rounded-lg border border-[#0d4d8c] py-8 sm:py-12 px-4 sm:px-6 flex flex-col items-center justify-center text-center">
+                  <ClubLogo size="lg" />
                   <p className="mt-4 text-xs sm:text-sm font-semibold tracking-wide text-light-blue">
                     Microsoft Student Learn Club • VIIT
                   </p>

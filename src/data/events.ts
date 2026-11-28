@@ -17,7 +17,7 @@ export const eventsData: EventItem[] = [
     timezone: 'Asia/Kolkata',
     displayDate: '28 November 2026 (Saturday)',
     displayTime: '9:30 AM – 12:30 PM IST',
-    venue: 'Vikram Sarabhai Hall, VIIT',
+    venue: 'Visvesvaraya Hall, VIIT',
     poster: inauguralPoster,
     posterAlt:
       'Inaugural Session poster for Microsoft Learn Student Community (VIIT) — 28 November 2026, 9:30 AM to 12:30 PM at Vikram Sarabhai Hall, VIIT',
