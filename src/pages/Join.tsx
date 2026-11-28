@@ -1,12 +1,23 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, ClipboardCheck, ExternalLink, Info, Sparkles, Users } from 'lucide-react';
+import {
+  Check,
+  CheckCircle2,
+  Copy,
+  ExternalLink,
+  MessageCircle,
+  QrCode,
+  Smartphone,
+  Sparkles,
+  Users,
+} from 'lucide-react';
+import qrScannerImg from '../assets/images/mlsc-whatsapp-qr.png';
 import { faqData } from '../data/faq';
 import { siteConfig } from '../data/siteConfig';
 import { PageHeader } from '../components/layout/PageHeader';
 import { PageLayout } from '../components/layout/PageLayout';
 import { PageContainer } from '../components/layout/PageContainer';
 import { Badge } from '../components/ui/Badge';
-import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { FAQAccordion } from '../components/ui/FAQAccordion';
 import { SectionHeading } from '../components/ui/SectionHeading';
@@ -21,8 +32,8 @@ const benefits = [
 const steps = [
   {
     step: '01',
-    title: 'Submit Registration',
-    description: 'Complete the official MSLC VIIT membership registration once opened for the term.',
+    title: 'Join WhatsApp Community',
+    description: 'Scan the official QR code or tap the invite link below to join the active MSLC VIIT 25–29 group.',
   },
   {
     step: '02',
@@ -37,7 +48,17 @@ const steps = [
 ];
 
 export function Join() {
-  const hasVerifiedUrl = Boolean(siteConfig.registrationUrl);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(siteConfig.communityInviteUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   return (
     <PageLayout
@@ -113,54 +134,122 @@ export function Join() {
             </div>
           </div>
 
-          {/* Registration Action */}
-          <Card padding="lg" className="bg-white border-2 border-[#bfd8f3]">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-              <div className="max-w-2xl space-y-2">
-                <div className="inline-flex items-center gap-2 text-azure font-bold text-sm">
-                  <ClipboardCheck className="w-4 h-4" aria-hidden="true" />
-                  <span>Club Membership Registration</span>
-                </div>
-                <h2 className="text-2xl font-bold text-ink">
-                  Ready to join the 2026–27 community?
-                </h2>
-                {hasVerifiedUrl ? (
-                  <p className="text-sm text-muted">
-                    Use the verified registration form below to submit your student details and
-                    domain interests.
-                  </p>
-                ) : (
-                  <div className="rounded-lg bg-light-blue/50 border border-[#bfd8f3] p-4 flex items-start gap-3 text-sm text-navy">
-                    <Info className="w-5 h-5 text-azure shrink-0 mt-0.5" aria-hidden="true" />
-                    <div>
-                      <p className="font-semibold">Registration link pending confirmation</p>
-                      <p className="mt-1 text-ink/85 leading-relaxed">
-                        The official registration form link will be published here once
-                        confirmed by club organizers. You can also attend the{' '}
-                        <Link to="/events/inaugural-session-2026" className="underline font-semibold text-azure">
-                          Inaugural Session
-                        </Link>{' '}
-                        for in-person community onboarding.
+          {/* Dedicated Community Join & Scanner Card */}
+          <div id="community" className="rounded-2xl bg-white border-2 border-[#bfd8f3] shadow-card overflow-hidden">
+            {/* Top Color Accent Strip */}
+            <div className="h-1.5 w-full grid grid-cols-4" aria-hidden="true">
+              <span className="bg-ms-red" />
+              <span className="bg-ms-green" />
+              <span className="bg-azure" />
+              <span className="bg-ms-yellow" />
+            </div>
+
+            <div className="p-6 sm:p-8 lg:p-10">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                {/* Left: Information, Link & CTAs */}
+                <div className="lg:col-span-7 space-y-5">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e8f5e9] text-[#1b5e20] text-xs font-bold tracking-wide">
+                    <MessageCircle className="w-4 h-4 text-[#25D366]" aria-hidden="true" />
+                    <span>Official Community Group • {siteConfig.whatsappGroupName}</span>
+                  </div>
+
+                  <div>
+                    <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+                      Ready to join the MSLC community?
+                    </h2>
+                    <p className="mt-2 text-sm sm:text-base text-muted leading-relaxed">
+                      Connect directly with student developers, domain leads, and mentors on our
+                      official WhatsApp group. Stay up to date with workshops, hackathons, and cloud study jams.
+                    </p>
+                  </div>
+
+                  {/* Device Specific Guidance */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <div className="p-3.5 rounded-xl bg-light-blue/40 border border-[#cbe1f7]">
+                      <p className="font-bold text-xs text-navy flex items-center gap-1.5">
+                        <Smartphone className="w-3.5 h-3.5 text-azure" aria-hidden="true" />
+                        <span>On Mobile</span>
+                      </p>
+                      <p className="mt-1 text-xs text-slate-600 leading-normal">
+                        Tap the green button below to open and join WhatsApp immediately.
+                      </p>
+                    </div>
+
+                    <div className="p-3.5 rounded-xl bg-light-blue/40 border border-[#cbe1f7]">
+                      <p className="font-bold text-xs text-navy flex items-center gap-1.5">
+                        <QrCode className="w-3.5 h-3.5 text-azure" aria-hidden="true" />
+                        <span>On Desktop</span>
+                      </p>
+                      <p className="mt-1 text-xs text-slate-600 leading-normal">
+                        Point your mobile camera or WhatsApp scanner at the QR code.
                       </p>
                     </div>
                   </div>
-                )}
-              </div>
 
-              <div className="shrink-0">
-                {hasVerifiedUrl ? (
-                  <Button href={siteConfig.registrationUrl} variant="primary" size="lg">
-                    <span>Open Registration Form</span>
-                    <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                  </Button>
-                ) : (
-                  <Button to="/events/inaugural-session-2026" variant="primary" size="lg">
-                    View Inaugural Session
-                  </Button>
-                )}
+                  {/* Action Buttons */}
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <a
+                      href={siteConfig.communityInviteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#25D366]"
+                    >
+                      <MessageCircle className="w-4 h-4 fill-white" aria-hidden="true" />
+                      <span>Join WhatsApp Group</span>
+                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={handleCopyLink}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-slate-300 hover:border-slate-400 bg-white text-ink text-sm font-semibold hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="w-4 h-4 text-ms-green" aria-hidden="true" />
+                          <span className="text-ms-green font-bold">Invite Link Copied!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-4 h-4 text-muted" aria-hidden="true" />
+                          <span>Copy Invite Link</span>
+                        </>
+                      )}
+                    </button>
+
+                    <Link
+                      to="/events/inaugural-session-2026"
+                      className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-azure hover:text-navy hover:underline px-2 py-2"
+                    >
+                      <span>Inaugural Session Details →</span>
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Right: Scanner Card Component */}
+                <div className="lg:col-span-5 flex justify-center">
+                  <div className="w-full max-w-[340px] sm:max-w-[360px] p-5 sm:p-6 bg-gradient-to-b from-[#f8fafc] to-[#f1f5f9] border border-[#dce5ef] rounded-2xl shadow-card text-center">
+                    <div className="p-3 bg-white rounded-2xl shadow-sm border border-slate-200">
+                      <img
+                        src={qrScannerImg}
+                        alt="MLSC VIIT 25-29 WhatsApp group scanner QR code"
+                        className="w-full h-auto object-contain rounded-xl"
+                      />
+                    </div>
+                    <div className="mt-3.5 space-y-1">
+                      <p className="text-sm font-bold text-ink">
+                        {siteConfig.whatsappGroupName}
+                      </p>
+                      <p className="text-xs text-muted flex items-center justify-center gap-1.5">
+                        <QrCode className="w-3.5 h-3.5 text-azure" aria-hidden="true" />
+                        <span>Scan with camera to join group instantly</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-          </Card>
+          </div>
 
           {/* FAQs */}
           <div className="max-w-3xl">

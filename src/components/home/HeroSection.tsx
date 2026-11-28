@@ -1,11 +1,16 @@
-import { ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { ClubLogo } from '../ui/ClubLogo';
 import { PageContainer } from '../layout/PageContainer';
+import { JoinCommunityModal } from '../community/JoinCommunityModal';
 
 export function HeroSection() {
+  const [isCommunityModalOpen, setIsCommunityModalOpen] = useState(false);
+
   return (
-    <section className="relative overflow-hidden bg-navy text-white py-10 sm:py-16 lg:py-20">
+    <>
+      <section className="relative overflow-hidden bg-navy text-white py-10 sm:py-16 lg:py-20">
       {/* Subtle flat architectural panes matching the reference hero */}
       <div
         className="pointer-events-none absolute inset-0 hidden lg:block"
@@ -41,12 +46,14 @@ export function HeroSection() {
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Button>
               <Button
-                to="/join"
+                type="button"
+                onClick={() => setIsCommunityModalOpen(true)}
                 variant="secondary"
                 size="lg"
-                className="w-full sm:w-auto font-bold"
+                className="w-full sm:w-auto font-bold cursor-pointer"
               >
-                Join the Club
+                <MessageCircle className="w-4 h-4 text-[#25D366]" aria-hidden="true" />
+                <span>Join the Community</span>
               </Button>
             </div>
           </div>
@@ -100,5 +107,11 @@ export function HeroSection() {
         </div>
       </PageContainer>
     </section>
+
+    <JoinCommunityModal
+      isOpen={isCommunityModalOpen}
+      onClose={() => setIsCommunityModalOpen(false)}
+    />
+  </>
   );
 }

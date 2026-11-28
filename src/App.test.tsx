@@ -264,5 +264,45 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
       vi.advanceTimersByTime(1000);
     });
     expect(screen.getByText('Event completed')).toBeTruthy();
+    vi.useRealTimers();
+  });
+
+  it('renders Join page with WhatsApp scanner card, verified invite link, and opens JoinCommunityModal from hero and banner', () => {
+    renderAt('/join');
+
+    // Check scanner image and WhatsApp invite link
+    const scannerImg = screen.getByAltText(/MLSC VIIT 25-29 WhatsApp group scanner QR code/i) as HTMLImageElement;
+    expect(scannerImg).toBeTruthy();
+    expect(scannerImg.getAttribute('src')).toBeTruthy();
+
+    const joinLinks = screen.getAllByRole('link', { name: /Join WhatsApp Group/i });
+    expect(joinLinks.length).toBeGreaterThanOrEqual(1);
+    expect(joinLinks[0].getAttribute('href')).toBe('https://chat.whatsapp.com/EceqUfUjh1R9hz247BhF22');
+    expect(joinLinks[0].getAttribute('target')).toBe('_blank');
+    expect(joinLinks[0].getAttribute('rel')).toBe('noopener noreferrer');
+
+    expect(screen.getByText(/Ready to join the MSLC community\?/i)).toBeTruthy();
+    expect(screen.getByText('MLSC VIIT 25-29')).toBeTruthy();
+    cleanup();
+
+    // Verify clicking Join the Community on Home opens the modal with scanner and link
+    renderAt('/');
+    const joinCommunityButtons = screen.getAllByRole('button', { name: /Join the Community/i });
+    expect(joinCommunityButtons.length).toBeGreaterThanOrEqual(1);
+
+    fireEvent.click(joinCommunityButtons[0]);
+    const modalDialog = screen.getByRole('dialog', { name: /Join the Community/i });
+    expect(modalDialog).toBeTruthy();
+
+    const modalScanner = screen.getAllByAltText(/MLSC VIIT 25-29 WhatsApp group scanner QR code/i);
+    expect(modalScanner.length).toBeGreaterThanOrEqual(1);
+
+    const modalJoinLink = screen.getByRole('link', { name: /Join WhatsApp Group/i });
+    expect(modalJoinLink.getAttribute('href')).toBe('https://chat.whatsapp.com/EceqUfUjh1R9hz247BhF22');
+
+    // Close modal via close button
+    const closeBtn = screen.getByRole('button', { name: /Close dialog/i });
+    fireEvent.click(closeBtn);
+    expect(screen.queryByRole('dialog', { name: /Join the Community/i })).toBeNull();
   });
 });

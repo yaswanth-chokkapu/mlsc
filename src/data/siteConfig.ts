@@ -19,6 +19,9 @@ export const siteConfig = {
     'A student community at VIIT for exploring Microsoft technologies, building real-world solutions, and growing together through hands-on learning.',
   // Configurable verified external registration URL (leave empty until confirmed by club leads)
   registrationUrl: '',
+  // Official community WhatsApp invite link and scanner
+  communityInviteUrl: 'https://chat.whatsapp.com/EceqUfUjh1R9hz247BhF22',
+  whatsappGroupName: 'MLSC VIIT 25-29',
   // Configurable verified contact email & social handles (leave empty until confirmed)
   officialEmail: '',
   socialLinks: [] as SocialLinkItem[],
