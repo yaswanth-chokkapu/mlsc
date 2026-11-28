@@ -12,7 +12,7 @@ const sizeClasses: Record<'sm' | 'md' | 'lg', string> = {
     lg: 'w-24 h-28 sm:w-28 sm:h-32',
 };
 
-export function CommunityLogo({ size = 'md', className = '', alt = '' }: CommunityLogoProps) {
+export function ClubLogo({ size = 'md', className = '', alt = '' }: CommunityLogoProps) {
     return (
         <img
             src={mlscLogo}
@@ -22,3 +22,5 @@ export function CommunityLogo({ size = 'md', className = '', alt = '' }: Communi
         />
     );
 }
+
+export const CommunityLogo = ClubLogo;
