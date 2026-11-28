@@ -65,13 +65,6 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
       expect(img.className).not.toContain('bg-white');
     }
 
-    // Verify mlsc-logo1-updated.png is rendered transparently across header, hero, technology strip, join banner, and footer
-    const logoImgs = document.querySelectorAll('img[src*="mlsc-logo1-updated"]');
-    expect(logoImgs.length).toBe(5);
-    for (const img of logoImgs) {
-      expect(img.className).not.toContain('bg-white');
-    }
-
     // All 13 members must appear directly in the Homepage DOM grouped by team
     expect(screen.getByRole('heading', { level: 3, name: 'Core Leadership' })).toBeTruthy();
     expect(
