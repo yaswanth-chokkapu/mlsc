@@ -8,6 +8,7 @@ import pavanKumarImg from '../assets/images/team/07-pavan-kumar.webp.jpeg';
 import aTanujaImg from '../assets/images/team/08-a-tanuja.webp';
 import yashwanthImg from '../assets/images/team/09-yashwanth.webp.jpeg';
 import mSiriImg from '../assets/images/team/10-m-siri.webp';
+import chakradharSarmaImg from '../assets/images/team/11-chakradhar-sarma.webp';
 import riyaChowdaryImg from '../assets/images/team/12-riya-chowdary.webp';
 import mohitImg from '../assets/images/team/13-mohit.webp';
 import kushalPuretiImg from '../assets/images/team/14-kushal-pureti.webp';
@@ -20,7 +21,8 @@ export const teamData: TeamMember[] = [
     department: 'CSE-Data Science',
     team: 'Core Leadership',
     image: harshiniPadmavathiImg,
-    imageFit: 'contain',
+    imageFit: 'cover',
+    imagePosition: '50% 22%',
     displayOrder: 1,
   },
   {
@@ -49,6 +51,7 @@ export const teamData: TeamMember[] = [
     id: 'member-05',
     name: 'K. Pranathi',
     designation: 'Technical Team',
+    department: 'CSE',
     team: 'Technical Teams',
     image: kPranathiImg,
     imageFit: 'cover',
@@ -70,7 +73,7 @@ export const teamData: TeamMember[] = [
     id: 'member-07',
     name: 'B. Pavan Kumar',
     designation: 'Web Development Team',
-    department: 'CSE',
+    department: 'CSE-AI',
     team: 'Technical Teams',
     image: pavanKumarImg,
     imageFit: 'cover',
@@ -92,7 +95,7 @@ export const teamData: TeamMember[] = [
     id: 'member-09',
     name: 'Ch. Yashwanth',
     designation: 'Web Development Team',
-    department: 'CSE',
+    department: 'CSE-AI',
     team: 'Technical Teams',
     image: yashwanthImg,
     imageFit: 'cover',
@@ -114,25 +117,29 @@ export const teamData: TeamMember[] = [
     id: 'member-11',
     name: 'B. V. N. Chakradhar Sarma',
     designation: 'Management Team',
-    department: 'CSE',
+    department: 'CSE-AI',
     team: 'Management Team',
+    image: chakradharSarmaImg,
+    imageFit: 'cover',
+    imagePosition: '50% 24%',
     displayOrder: 11,
   },
   {
     id: 'member-12',
     name: 'Riya Chowdary',
     designation: 'Management Team',
-    department: 'CSE',
+    department: 'CSE-AI',
     team: 'Management Team',
     image: riyaChowdaryImg,
-    imageFit: 'contain',
+    imageFit: 'cover',
+    imagePosition: '50% 28%',
     displayOrder: 12,
   },
   {
     id: 'member-13',
     name: 'Mohit',
     designation: 'Media Team',
-    department: 'CSE',
+    department: 'CSE-AI',
     team: 'Media Team',
     image: mohitImg,
     imageFit: 'cover',
@@ -143,7 +150,7 @@ export const teamData: TeamMember[] = [
     id: 'member-14',
     name: 'Kushal Pureti',
     designation: 'Media Team',
-    department: 'CSE',
+    department: 'CSE-AI',
     team: 'Media Team',
     image: kushalPuretiImg,
     imageFit: 'cover',

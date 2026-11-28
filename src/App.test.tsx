@@ -71,14 +71,25 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
     for (const member of teamData) {
       expect(screen.getByText(member.name)).toBeTruthy();
     }
-    expect(screen.getByText('BS')).toBeTruthy();
+    expect(screen.queryByText('BS')).toBeNull();
 
-    // Verify full-body portraits use object-contain and cropped portraits use custom objectPosition
-    const harshiniImg = screen.getByAltText(/P\. Harshini Padmavathi/i);
-    expect(harshiniImg.className).toContain('object-contain');
+    // Verify all 13 members use actual photos including Chakradhar Sarma
+    const chakradharImg = screen.getByAltText(/B\. V\. N\. Chakradhar Sarma/i) as HTMLImageElement;
+    expect(chakradharImg.getAttribute('src')).toBeTruthy();
+    expect(chakradharImg.className).toContain('object-cover');
+    expect(chakradharImg.style.objectPosition).toBe('50% 24%');
+
+    // Verify full-body portraits use targeted object-cover framing so faces remain centered
+    const harshiniImg = screen.getByAltText(/P\. Harshini Padmavathi/i) as HTMLImageElement;
+    expect(harshiniImg.className).toContain('object-cover');
+    expect(harshiniImg.style.objectPosition).toBe('50% 22%');
+    const riyaImg = screen.getByAltText(/Riya Chowdary/i) as HTMLImageElement;
+    expect(riyaImg.className).toContain('object-cover');
+    expect(riyaImg.style.objectPosition).toBe('50% 28%');
     const mohitImg = screen.getByAltText(/Mohit/i) as HTMLImageElement;
     expect(mohitImg.className).toContain('object-cover');
     expect(mohitImg.style.objectPosition).toBe('50% 72%');
+    expect(screen.getAllByText('CSE-AI')).toHaveLength(6);
   });
 
   it('renders About, Projects, ProjectDetail fallback, and Contact pages', () => {
@@ -147,11 +158,11 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
     expect(screen.getByText('Kushal Pureti')).toBeTruthy();
 
     const teamPhotos = screen.getAllByRole('img') as HTMLImageElement[];
-    expect(teamPhotos).toHaveLength(12);
+    expect(teamPhotos).toHaveLength(13);
     for (const photo of teamPhotos) {
       expect(photo.getAttribute('src')).toBeTruthy();
     }
-    expect(screen.getByText('BS')).toBeTruthy();
+    expect(screen.queryByText('BS')).toBeNull();
 
     const byDesignationBtn = screen.getByRole('button', { name: 'Group by Designation' });
     fireEvent.click(byDesignationBtn);
