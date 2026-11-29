@@ -100,20 +100,21 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
     expect(screen.getAllByText('CSE-AI')).toHaveLength(6);
   });
 
-  it('renders About, Projects, ProjectDetail fallback, and Contact pages', () => {
+  it('renders About and Contact pages, and routes /projects to 404', () => {
     renderAt('/about');
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('About Us');
     expect(screen.getByText('Learn. Build. Grow. Together.')).toBeTruthy();
     expect(screen.getByText('Our Mission')).toBeTruthy();
     expect(screen.getByText('Our Vision')).toBeTruthy();
+
+    // Verify About page displays official MLSC logo asset in the page header
+    const aboutLogo = screen.getByAltText(/Microsoft Student Learn Community VIIT Logo/i) as HTMLImageElement;
+    expect(aboutLogo).toBeTruthy();
+    expect(aboutLogo.getAttribute('src')).toContain('mlsc-logo1-updated');
     cleanup();
 
     renderAt('/projects');
-    expect(screen.getByText('No published student projects yet')).toBeTruthy();
-    cleanup();
-
-    renderAt('/projects/unknown-project');
-    expect(screen.getByText('Project not found')).toBeTruthy();
+    expect(screen.getByText('Page not found')).toBeTruthy();
     cleanup();
 
     renderAt('/contact');
@@ -121,10 +122,53 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
     expect(
       screen.getAllByText(/Vignan's Institute of Information Technology/i).length
     ).toBeGreaterThanOrEqual(1);
+
+    // Verify official email mlscviit@gmail.com is rendered and clickable with mailto:
+    const emailLinks = screen.getAllByRole('link', { name: /mlscviit@gmail\.com/i });
+    expect(emailLinks.length).toBeGreaterThanOrEqual(1);
+    for (const link of emailLinks) {
+      expect(link.getAttribute('href')).toBe('mailto:mlscviit@gmail.com');
+    }
+
+    // Verify official social links are wired with secure target="_blank"
+    const linkedInLinks = screen.getAllByRole('link', { name: /LinkedIn/i });
+    expect(linkedInLinks.length).toBeGreaterThanOrEqual(1);
+    expect(linkedInLinks[0].getAttribute('href')).toBe('https://www.linkedin.com/company/mlsc-viit-28/');
+    expect(linkedInLinks[0].getAttribute('target')).toBe('_blank');
+
+    const instagramLinks = screen.getAllByRole('link', { name: /Instagram/i });
+    expect(instagramLinks.length).toBeGreaterThanOrEqual(1);
+    expect(instagramLinks[0].getAttribute('href')).toBe('https://www.instagram.com/mlscviit/');
+    expect(instagramLinks[0].getAttribute('target')).toBe('_blank');
+
+    const youtubeLinks = screen.getAllByRole('link', { name: /YouTube/i });
+    expect(youtubeLinks.length).toBeGreaterThanOrEqual(1);
+    expect(youtubeLinks[0].getAttribute('href')).toBe('https://www.youtube.com/@MLSCVIIT');
+    expect(youtubeLinks[0].getAttribute('target')).toBe('_blank');
+
+    // Verify official WhatsApp channel link is wired with secure target="_blank"
+    const whatsappLinks = screen.getAllByRole('link', { name: /WhatsApp/i });
+    expect(whatsappLinks.length).toBeGreaterThanOrEqual(1);
+    expect(whatsappLinks[0].getAttribute('href')).toBe('https://chat.whatsapp.com/EceqUfUjh1R9hz247BhF22');
+    expect(whatsappLinks[0].getAttribute('target')).toBe('_blank');
+
+    // Verify QR code card is present on Contact page
+    const contactQr = screen.getByAltText(/MLSC VIIT 25-29 WhatsApp group scanner QR code/i);
+    expect(contactQr).toBeTruthy();
+
+    // Verify Contact page displays official MLSC logo in the header
+    const contactHeaderLogo = screen.getByAltText(/Microsoft Student Learn Community VIIT Logo/i) as HTMLImageElement;
+    expect(contactHeaderLogo).toBeTruthy();
+    expect(contactHeaderLogo.getAttribute('src')).toContain('mlsc-logo1-updated');
   });
 
   it('filters events interactively and opens EventDetail page', () => {
     renderAt('/events');
+
+    // Verify Events page displays official MLSC logo in the header
+    const eventsHeaderLogo = screen.getByAltText(/Microsoft Student Learn Community VIIT Logo/i) as HTMLImageElement;
+    expect(eventsHeaderLogo).toBeTruthy();
+    expect(eventsHeaderLogo.getAttribute('src')).toContain('mlsc-logo1-updated');
 
     expect(screen.getByText('Showing 1 event')).toBeTruthy();
 
@@ -136,6 +180,10 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
     const allTab = screen.getByRole('tab', { name: 'All' });
     fireEvent.click(allTab);
     expect(screen.getByText('Showing 1 event')).toBeTruthy();
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Upcoming Events' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 2, name: 'Previous Events' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 2, name: 'Earlier Events' })).toBeTruthy();
 
     const detailsLink = screen.getByRole('link', { name: /View Details/i });
     fireEvent.click(detailsLink);
@@ -165,7 +213,13 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
     expect(screen.getByText('B. V. N. Chakradhar Sarma')).toBeTruthy();
     expect(screen.getByText('Kushal Pureti')).toBeTruthy();
 
-    const teamPhotos = screen.getAllByRole('img') as HTMLImageElement[];
+    // Verify Team page displays official MLSC logo in the header
+    const teamHeaderLogo = screen.getByAltText(/Microsoft Student Learn Community VIIT Logo/i) as HTMLImageElement;
+    expect(teamHeaderLogo).toBeTruthy();
+    expect(teamHeaderLogo.getAttribute('src')).toContain('mlsc-logo1-updated');
+
+    const allImgs = screen.getAllByRole('img') as HTMLImageElement[];
+    const teamPhotos = allImgs.filter((img) => img !== teamHeaderLogo);
     expect(teamPhotos).toHaveLength(13);
     for (const photo of teamPhotos) {
       expect(photo.getAttribute('src')).toBeTruthy();
@@ -203,6 +257,12 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
     cleanup();
 
     renderAt('/resources');
+
+    // Verify Resources page displays official MLSC logo in the header
+    const resourcesHeaderLogo = screen.getByAltText(/Microsoft Student Learn Community VIIT Logo/i) as HTMLImageElement;
+    expect(resourcesHeaderLogo).toBeTruthy();
+    expect(resourcesHeaderLogo.getAttribute('src')).toContain('mlsc-logo1-updated');
+
     const azureTab = screen.getByRole('tab', { name: 'Azure / Cloud' });
     fireEvent.click(azureTab);
     expect(screen.getByText('2 resources')).toBeTruthy();

@@ -60,6 +60,7 @@ export function Team() {
             <span>{teamData.length} Team Entries</span>
           </Badge>
         }
+        showLogo
       />
 
       {/* Grouping Controls Bar */}

@@ -43,6 +43,7 @@ export function Resources() {
         eyebrow="Learning Library"
         title="Curated Developer Resources"
         description="Verified Microsoft Learn modules, official documentation, and structured learning paths for self-paced growth."
+        showLogo
       />
 
       <section className="py-10 sm:py-14 bg-warm-white">

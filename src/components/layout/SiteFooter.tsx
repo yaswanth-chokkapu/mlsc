@@ -1,8 +1,25 @@
 import { Link } from 'react-router-dom';
-import { ExternalLink, Mail, MapPin } from 'lucide-react';
+import { ExternalLink, Instagram, Linkedin, Mail, MapPin, MessageCircle, Youtube } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
 import { CommunityLogo } from '../ui/CommunityLogo';
 import { PageContainer } from './PageContainer';
+
+function getFooterSocialIcon(label: string) {
+  const normalized = label.toLowerCase();
+  if (normalized.includes('linkedin')) {
+    return <Linkedin className="w-3.5 h-3.5 text-ms-yellow shrink-0" aria-hidden="true" />;
+  }
+  if (normalized.includes('instagram')) {
+    return <Instagram className="w-3.5 h-3.5 text-ms-yellow shrink-0" aria-hidden="true" />;
+  }
+  if (normalized.includes('youtube')) {
+    return <Youtube className="w-3.5 h-3.5 text-ms-yellow shrink-0" aria-hidden="true" />;
+  }
+  if (normalized.includes('whatsapp')) {
+    return <MessageCircle className="w-3.5 h-3.5 text-ms-yellow shrink-0" aria-hidden="true" />;
+  }
+  return <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
+}
 
 export function SiteFooter() {
   return (
@@ -71,17 +88,18 @@ export function SiteFooter() {
               )}
 
               {siteConfig.socialLinks.length > 0 && (
-                <ul className="space-y-1.5 pt-1">
+                <ul className="space-y-2 pt-1">
                   {siteConfig.socialLinks.map((social) => (
                     <li key={social.url}>
                       <a
                         href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                        className="inline-flex items-center gap-2 hover:text-white transition-colors"
                       >
+                        {getFooterSocialIcon(social.label)}
                         <span>{social.label}</span>
-                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                        <ExternalLink className="w-3 h-3 opacity-60" aria-hidden="true" />
                       </a>
                     </li>
                   ))}

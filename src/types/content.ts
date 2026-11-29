@@ -13,6 +13,7 @@ export interface EventItem {
   category: EventCategory;
   organization?: string;
   term?: string;
+  period?: 'previous' | 'earlier';
   description: string;
   startDateTime: string;
   endDateTime: string;
@@ -25,25 +26,6 @@ export interface EventItem {
   registrationUrl?: string;
   isFeatured?: boolean;
   agenda?: string[];
-}
-
-export type ProjectCategory = 'Web' | 'AI/ML' | 'Cloud' | 'App' | 'Data';
-
-export interface ProjectItem {
-  slug: string;
-  title: string;
-  summary: string;
-  description: string;
-  problem: string;
-  solution: string;
-  features: string[];
-  image?: string;
-  imageAlt?: string;
-  technologies: string[];
-  contributors: string[];
-  repositoryUrl?: string;
-  demoUrl?: string;
-  category: ProjectCategory;
 }
 
 export type TeamGroup =

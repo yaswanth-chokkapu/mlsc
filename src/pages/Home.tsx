@@ -1,6 +1,5 @@
-import { ArrowRight, Calendar, Code2, Laptop, Layers, Mic, Users } from 'lucide-react';
+import { ArrowRight, Calendar, Code2, Laptop, Mic, Users } from 'lucide-react';
 import { eventsData } from '../data/events';
-import { projectsData } from '../data/projects';
 import { teamData } from '../data/team';
 import { getCountdownState } from '../utils/countdown';
 import { buildHomepageTeamSections, getCompactTeamGridClass } from '../utils/teamGrouping';
@@ -17,7 +16,6 @@ import { SectionHeading } from '../components/ui/SectionHeading';
 import { EmptyState } from '../components/ui/EmptyState';
 import { JoinBanner } from '../components/ui/JoinBanner';
 import { EventCard } from '../components/events/EventCard';
-import { ProjectCard } from '../components/projects/ProjectCard';
 import { TeamMemberCard } from '../components/team/TeamMemberCard';
 
 const activities = [
@@ -61,11 +59,9 @@ export function Home() {
   const featuredUpcoming = upcomingEvents[0] ?? inaugurationEvent;
   const secondaryUpcoming = upcomingEvents.slice(1, 4);
 
-  const previewProjects = projectsData.slice(0, 3);
   const teamSections = buildHomepageTeamSections(teamData);
   const whatWeDoReveal = useReveal<HTMLDivElement>();
   const eventsReveal = useReveal<HTMLDivElement>();
-  const projectsReveal = useReveal<HTMLDivElement>();
   const teamReveal = useReveal<HTMLDivElement>();
 
   return (
@@ -145,46 +141,11 @@ export function Home() {
         </PageContainer>
       </section>
 
-      {/* 03 — Projects Preview */}
-      <section className="py-12 sm:py-16 bg-warm-white">
+      {/* 03 — Full Team Section (All 13 Members Grouped by Team, Compact Layout) */}
+      <section className="py-10 sm:py-12 bg-warm-white border-t border-[#dce3ec]">
         <PageContainer>
           <SectionHeading
-            eyebrow="03 — Projects"
-            title="Ideas Built."
-            accentTitle="Solutions Shipped."
-            description="Student-built software projects showcasing practical engineering and collaboration."
-            actionLabel="View Projects"
-            actionTo="/projects"
-          />
-
-          <div
-            ref={projectsReveal.ref}
-            className={`reveal ${projectsReveal.revealed ? 'revealed' : ''}`}
-          >
-            {previewProjects.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {previewProjects.map((project) => (
-                  <ProjectCard key={project.slug} project={project} />
-                ))}
-              </div>
-            ) : (
-              <EmptyState
-                icon={<Layers className="w-6 h-6" aria-hidden="true" />}
-                title="Student projects showcase launching soon"
-                description="Verified Community projects built by MSLC VIIT members during the 2026–27 term will be published here once approved."
-                actionLabel="Explore Projects"
-                actionTo="/projects"
-              />
-            )}
-          </div>
-        </PageContainer>
-      </section>
-
-      {/* 04 — Full Team Section (All 13 Members Grouped by Team, Compact Layout) */}
-      <section className="py-10 sm:py-12 bg-white border-t border-[#dce3ec]">
-        <PageContainer>
-          <SectionHeading
-            eyebrow="04 — Our Team"
+            eyebrow="03 — Our Team"
             title="Meet the Team"
             description="All 13 student leaders and domain team members driving the Microsoft Student Learn Community at VIIT."
             actionLabel="Explore Team"

@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import { Badge } from '../ui/Badge';
+import { CommunityLogo } from '../ui/CommunityLogo';
 import { PageContainer } from './PageContainer';
 
 interface PageHeaderProps {
@@ -8,6 +9,7 @@ interface PageHeaderProps {
   description: string;
   action?: ReactNode;
   variant?: 'default' | 'about';
+  showLogo?: boolean;
 }
 
 export function PageHeader({
@@ -16,7 +18,10 @@ export function PageHeader({
   description,
   action,
   variant = 'default',
+  showLogo,
 }: PageHeaderProps) {
+  const displayLogo = showLogo ?? (variant === 'about');
+
   return (
     <section className="relative overflow-hidden bg-navy text-white py-11 sm:py-14 border-b border-[#0d4d8c]">
       {/* Subtle architectural navy planes matching sub-page mockups */}
@@ -45,27 +50,25 @@ export function PageHeader({
             {action && <div className="mt-5">{action}</div>}
           </div>
 
-          {/* Geometric 4-square Microsoft-accent composition from reference mockups */}
-          <div
-            className="hidden md:grid grid-cols-2 gap-2 shrink-0 p-2 bg-[#08457f] border border-white/15 rounded-lg"
-            aria-hidden="true"
-          >
-            {variant === 'about' ? (
-              <>
-                <span className="w-12 h-12 rounded-sm bg-ms-red" />
-                <span className="w-12 h-12 rounded-sm bg-ms-green" />
-                <span className="w-12 h-12 rounded-sm bg-azure" />
-                <span className="w-12 h-12 rounded-sm bg-ms-yellow" />
-              </>
-            ) : (
-              <>
-                <span className="w-9 h-9 rounded-sm bg-azure/85" />
-                <span className="w-9 h-9 rounded-sm bg-ms-yellow" />
-                <span className="w-9 h-9 rounded-sm bg-ms-green/85" />
-                <span className="w-9 h-9 rounded-sm bg-light-blue/25" />
-              </>
-            )}
-          </div>
+          {/* Header Visual: Official MLSC logo matching About page treatment, or subtle geometric accent squares */}
+          {displayLogo ? (
+            <div className="flex items-center justify-center shrink-0 p-3 sm:p-4 bg-[#08457f] border border-white/20 rounded-2xl shadow-subtle self-start md:self-auto">
+              <CommunityLogo
+                size="lg"
+                alt="Microsoft Student Learn Community VIIT Logo"
+              />
+            </div>
+          ) : (
+            <div
+              className="hidden md:grid grid-cols-2 gap-2 shrink-0 p-2 bg-[#08457f] border border-white/15 rounded-lg"
+              aria-hidden="true"
+            >
+              <span className="w-9 h-9 rounded-sm bg-azure/85" />
+              <span className="w-9 h-9 rounded-sm bg-ms-yellow" />
+              <span className="w-9 h-9 rounded-sm bg-ms-green/85" />
+              <span className="w-9 h-9 rounded-sm bg-light-blue/25" />
+            </div>
+          )}
         </div>
       </PageContainer>
     </section>

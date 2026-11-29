@@ -10,6 +10,7 @@ export interface SocialLinkItem {
 
 export const siteConfig = {
   CommunityName: 'Microsoft Student Learn Community',
+  clubName: 'Microsoft Student Learn Community',
   shortName: 'MSLC VIIT',
   organizationLine: 'Microsoft Learn Student Community (VIIT)',
   institution: "Vignan's Institute of Information Technology (Autonomous)",
@@ -22,13 +23,17 @@ export const siteConfig = {
   // Official community WhatsApp invite link and scanner
   communityInviteUrl: 'https://chat.whatsapp.com/EceqUfUjh1R9hz247BhF22',
   whatsappGroupName: 'MLSC VIIT 25-29',
-  // Configurable verified contact email & social handles (leave empty until confirmed)
-  officialEmail: '',
-  socialLinks: [] as SocialLinkItem[],
+  // Official club email
+  officialEmail: 'mlscviit@gmail.com',
+  socialLinks: [
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/company/mlsc-viit-28/' },
+    { label: 'Instagram', url: 'https://www.instagram.com/mlscviit/' },
+    { label: 'YouTube', url: 'https://www.youtube.com/@MLSCVIIT' },
+    { label: 'WhatsApp Community', url: 'https://chat.whatsapp.com/EceqUfUjh1R9hz247BhF22' },
+  ] as SocialLinkItem[],
   primaryNav: [
     { label: 'About', to: '/about' },
     { label: 'Events', to: '/events' },
-    { label: 'Projects', to: '/projects' },
     { label: 'Team', to: '/team' },
     { label: 'Resources', to: '/resources' },
     { label: 'Contact', to: '/contact' },
@@ -37,7 +42,6 @@ export const siteConfig = {
     { label: 'Home', to: '/' },
     { label: 'About', to: '/about' },
     { label: 'Events', to: '/events' },
-    { label: 'Projects', to: '/projects' },
     { label: 'Team', to: '/team' },
     { label: 'Join Community', to: '/join' },
     { label: 'Resources', to: '/resources' },

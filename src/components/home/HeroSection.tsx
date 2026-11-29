@@ -91,7 +91,7 @@ export function HeroSection() {
                 {/* Tilted flat laptop frame matching the hero reference */}
                 <div className="relative -rotate-2 bg-[#f1f5f9] border-2 border-white rounded-xl p-2.5 sm:p-4 shadow-card">
                   <div className="bg-navy rounded-lg border border-[#0d4d8c] py-8 sm:py-12 px-4 sm:px-6 flex flex-col items-center justify-center text-center">
-                    <CommunityLogo size="lg" />
+                    <CommunityLogo size="lg" shieldOnly />
                     <p className="mt-4 text-xs sm:text-sm font-semibold tracking-wide text-light-blue">
                       Microsoft Student Learn Community • VIIT
                     </p>

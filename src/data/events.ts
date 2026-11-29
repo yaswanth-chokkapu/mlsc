@@ -20,7 +20,7 @@ export const eventsData: EventItem[] = [
     venue: 'Visvesvaraya Hall, VIIT',
     poster: inauguralPoster,
     posterAlt:
-      'Inaugural Session poster for Microsoft Learn Student Community (VIIT) — 28 November 2026, 9:30 AM to 12:30 PM at Vikram Sarabhai Hall, VIIT',
+      'Inaugural Session poster for Microsoft Learn Student Community (VIIT) — 28 November 2026, 9:30 AM to 12:30 PM at Visvesvaraya Hall, VIIT',
     // Set verified RSVP / registration link here once confirmed by organizers
     registrationUrl: undefined,
     isFeatured: true,

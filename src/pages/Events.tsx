@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Calendar } from 'lucide-react';
+import { Calendar, Clock, History } from 'lucide-react';
 import { eventsData } from '../data/events';
 import { EventCategory } from '../types/content';
 import { getCountdownState } from '../utils/countdown';
@@ -47,12 +47,38 @@ export function Events() {
     );
   }, [selectedCategory]);
 
-  const upcomingEvents = filteredEvents.filter(
-    (event) => getCountdownState(event.startDateTime, event.endDateTime).phase !== 'completed'
-  );
-  const pastEvents = filteredEvents.filter(
-    (event) => getCountdownState(event.startDateTime, event.endDateTime).phase === 'completed'
-  );
+  // Upcoming events — chronological order (earliest first)
+  const upcomingEvents = useMemo(() => {
+    return filteredEvents
+      .filter(
+        (event) => getCountdownState(event.startDateTime, event.endDateTime).phase !== 'completed'
+      )
+      .sort((a, b) => new Date(a.startDateTime).getTime() - new Date(b.startDateTime).getTime());
+  }, [filteredEvents]);
+
+  // All completed / past events — chronological order (newest first)
+  const pastEvents = useMemo(() => {
+    return filteredEvents
+      .filter(
+        (event) => getCountdownState(event.startDateTime, event.endDateTime).phase === 'completed'
+      )
+      .sort((a, b) => new Date(b.startDateTime).getTime() - new Date(a.startDateTime).getTime());
+  }, [filteredEvents]);
+
+  // Previous Events — the most recently completed events (current term or default)
+  const previousEvents = useMemo(() => {
+    return pastEvents.filter(
+      (event) =>
+        event.period === 'previous' || event.term === 'New Term 2026–27' || !event.term
+    );
+  }, [pastEvents]);
+
+  // Earlier Events — older completed events, including events from previous periods
+  const earlierEvents = useMemo(() => {
+    return pastEvents.filter(
+      (event) => event.period === 'earlier' || (event.term && event.term !== 'New Term 2026–27')
+    );
+  }, [pastEvents]);
 
   return (
     <PageLayout
@@ -63,10 +89,11 @@ export function Events() {
         eyebrow="02 — Events"
         title="Events"
         description="Workshops, hackathons, and community sessions at VIIT!"
+        showLogo
       />
 
       <section className="py-10 sm:py-14 bg-warm-white">
-        <PageContainer className="space-y-10">
+        <PageContainer className="space-y-12">
           <div className="bg-white border border-[#dce3ec] rounded-card p-2.5 sm:p-3 shadow-subtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <EventFilter selected={selectedCategory} onChange={handleFilterChange} />
             <p className="text-xs sm:text-sm text-muted font-medium px-2 shrink-0">
@@ -74,9 +101,10 @@ export function Events() {
             </p>
           </div>
 
-          <div>
+          {/* 1. Upcoming Events */}
+          <div id="upcoming-events">
             <SectionHeading
-              eyebrow="Upcoming"
+              eyebrow="Scheduled"
               title="Upcoming Events"
               description="Confirmed sessions scheduled for the 2026–27 academic term."
             />
@@ -102,20 +130,55 @@ export function Events() {
             )}
           </div>
 
-          {pastEvents.length > 0 && (
-            <div>
-              <SectionHeading
-                eyebrow="Archive"
-                title="Past Events"
-                description="Completed sessions and milestones from our community."
-              />
+          {/* 2. Previous Events — Most recently completed */}
+          <div id="previous-events">
+            <SectionHeading
+              eyebrow="Recently Completed"
+              title="Previous Events"
+              description="The most recently completed sessions and milestones from our community."
+            />
+
+            {previousEvents.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {pastEvents.map((event) => (
+                {previousEvents.map((event) => (
                   <EventCard key={event.id} event={event} />
                 ))}
               </div>
-            </div>
-          )}
+            ) : (
+              <EmptyState
+                icon={<Clock className="w-6 h-6" aria-hidden="true" />}
+                title="No recently completed events"
+                description="Sessions completed during the current term will appear here once wrapped up."
+              />
+            )}
+          </div>
+
+          {/* 3. Earlier Events — Older completed events from previous periods */}
+          <div id="earlier-events">
+            <SectionHeading
+              eyebrow="Historical Archive"
+              title="Earlier Events"
+              description="Older completed events, study jams, and sessions from previous periods."
+            />
+
+            {earlierEvents.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {earlierEvents.map((event) => (
+                  <EventCard key={event.id} event={event} />
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-card border border-[#dce3ec] bg-white p-6 sm:p-8 text-center max-w-2xl mx-auto shadow-subtle">
+                <div className="w-10 h-10 rounded-full bg-light-blue text-azure flex items-center justify-center mx-auto mb-3">
+                  <History className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <h3 className="text-base font-bold text-ink">No Earlier Events in Archive</h3>
+                <p className="mt-1.5 text-sm text-muted leading-relaxed">
+                  Historical session archives from prior tenures and earlier community periods will appear here once verified and documented.
+                </p>
+              </div>
+            )}
+          </div>
         </PageContainer>
       </section>
     </PageLayout>

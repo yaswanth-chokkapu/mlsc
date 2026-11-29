@@ -3,8 +3,6 @@ import { Home } from './pages/Home';
 import { About } from './pages/About';
 import { Events } from './pages/Events';
 import { EventDetail } from './pages/EventDetail';
-import { Projects } from './pages/Projects';
-import { ProjectDetail } from './pages/ProjectDetail';
 import { Team } from './pages/Team';
 import { Join } from './pages/Join';
 import { Resources } from './pages/Resources';
@@ -18,8 +16,6 @@ export function AppRoutes() {
       <Route path="/about" element={<About />} />
       <Route path="/events" element={<Events />} />
       <Route path="/events/:slug" element={<EventDetail />} />
-      <Route path="/projects" element={<Projects />} />
-      <Route path="/projects/:slug" element={<ProjectDetail />} />
       <Route path="/team" element={<Team />} />
       <Route path="/join" element={<Join />} />
       <Route path="/resources" element={<Resources />} />
