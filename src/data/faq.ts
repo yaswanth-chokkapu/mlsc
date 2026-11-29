@@ -3,7 +3,7 @@ import { FAQItem } from '../types/content';
 export const faqData: FAQItem[] = [
   {
     id: 'faq-who-can-join',
-    question: 'Who is eligible to join the Microsoft Student Learn Community at VIIT?',
+    question: 'Who is eligible to join the Microsoft Learn Student Community at VIIT?',
     answer:
       'All students enrolled at Vignan’s Institute of Information Technology (VIIT) across any department or academic year who are eager to learn, build projects, and collaborate with peers can join.',
   },

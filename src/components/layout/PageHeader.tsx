@@ -55,7 +55,7 @@ export function PageHeader({
             <div className="flex items-center justify-center shrink-0 p-3 sm:p-4 bg-[#08457f] border border-white/20 rounded-2xl shadow-subtle self-start md:self-auto">
               <CommunityLogo
                 size="lg"
-                alt="Microsoft Student Learn Community VIIT Logo"
+                alt="Microsoft Learn Student Community VIIT Logo"
               />
             </div>
           ) : (

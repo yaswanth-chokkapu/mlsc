@@ -55,7 +55,7 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
       expect(img.getAttribute('src')).toBeTruthy();
     }
 
-    expect(document.title).toContain('Home | Microsoft Student Learn Community');
+    expect(document.title).toContain('Home | Microsoft Learn Student Community');
     expect(screen.getByRole('link', { name: /Skip to main content/i })).toBeTruthy();
 
     // Verify mlsc-logo1-updated.png is rendered transparently across header, hero, technology strip, join banner, and footer
@@ -108,7 +108,7 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
     expect(screen.getByText('Our Vision')).toBeTruthy();
 
     // Verify About page displays official MLSC logo asset in the page header
-    const aboutLogo = screen.getByAltText(/Microsoft Student Learn Community VIIT Logo/i) as HTMLImageElement;
+    const aboutLogo = screen.getByAltText(/Microsoft Learn Student Community VIIT Logo/i) as HTMLImageElement;
     expect(aboutLogo).toBeTruthy();
     expect(aboutLogo.getAttribute('src')).toContain('mlsc-logo1-updated');
     cleanup();
@@ -157,7 +157,7 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
     expect(contactQr).toBeTruthy();
 
     // Verify Contact page displays official MLSC logo in the header
-    const contactHeaderLogo = screen.getByAltText(/Microsoft Student Learn Community VIIT Logo/i) as HTMLImageElement;
+    const contactHeaderLogo = screen.getByAltText(/Microsoft Learn Student Community VIIT Logo/i) as HTMLImageElement;
     expect(contactHeaderLogo).toBeTruthy();
     expect(contactHeaderLogo.getAttribute('src')).toContain('mlsc-logo1-updated');
   });
@@ -166,7 +166,7 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
     renderAt('/events');
 
     // Verify Events page displays official MLSC logo in the header
-    const eventsHeaderLogo = screen.getByAltText(/Microsoft Student Learn Community VIIT Logo/i) as HTMLImageElement;
+    const eventsHeaderLogo = screen.getByAltText(/Microsoft Learn Student Community VIIT Logo/i) as HTMLImageElement;
     expect(eventsHeaderLogo).toBeTruthy();
     expect(eventsHeaderLogo.getAttribute('src')).toContain('mlsc-logo1-updated');
 
@@ -214,7 +214,7 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
     expect(screen.getByText('Kushal Pureti')).toBeTruthy();
 
     // Verify Team page displays official MLSC logo in the header
-    const teamHeaderLogo = screen.getByAltText(/Microsoft Student Learn Community VIIT Logo/i) as HTMLImageElement;
+    const teamHeaderLogo = screen.getByAltText(/Microsoft Learn Student Community VIIT Logo/i) as HTMLImageElement;
     expect(teamHeaderLogo).toBeTruthy();
     expect(teamHeaderLogo.getAttribute('src')).toContain('mlsc-logo1-updated');
 
@@ -242,7 +242,7 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
     renderAt('/join');
 
     const firstFaqBtn = screen.getByRole('button', {
-      name: /Who is eligible to join the Microsoft Student Learn Community/i,
+      name: /Who is eligible to join the Microsoft Learn Student Community/i,
     });
     const secondFaqBtn = screen.getByRole('button', {
       name: /Is there any membership fee to join MSLC/i,
@@ -259,7 +259,7 @@ describe('MSLC Website Virtual DOM & Interactive Verification', () => {
     renderAt('/resources');
 
     // Verify Resources page displays official MLSC logo in the header
-    const resourcesHeaderLogo = screen.getByAltText(/Microsoft Student Learn Community VIIT Logo/i) as HTMLImageElement;
+    const resourcesHeaderLogo = screen.getByAltText(/Microsoft Learn Student Community VIIT Logo/i) as HTMLImageElement;
     expect(resourcesHeaderLogo).toBeTruthy();
     expect(resourcesHeaderLogo.getAttribute('src')).toContain('mlsc-logo1-updated');
 

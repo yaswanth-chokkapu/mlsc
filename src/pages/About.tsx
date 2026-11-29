@@ -41,7 +41,7 @@ export function About() {
   return (
     <PageLayout
       title="About"
-      description="Learn about the Microsoft Student Learn Community at VIIT, Visakhapatnam — our mission, vision, learning domains, and community culture."
+      description="Learn about the Microsoft Learn Student Community at VIIT, Visakhapatnam — our mission, vision, learning domains, and community culture."
     >
       <PageHeader
         variant="about"
@@ -55,7 +55,7 @@ export function About() {
         <PageContainer>
           <div className="max-w-3xl space-y-3">
             <p className="text-lg sm:text-xl font-medium text-ink leading-relaxed">
-              The Microsoft Student Learn Community at Vignan&apos;s Institute of Information
+              The Microsoft Learn Student Community at Vignan&apos;s Institute of Information
               Technology, Visakhapatnam is a community of curious minds — students who love
               technology, share knowledge, and build innovative solutions.
             </p>

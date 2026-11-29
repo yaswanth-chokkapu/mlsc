@@ -79,7 +79,7 @@ export function JoinCommunityModal({ isOpen, onClose }: JoinCommunityModalProps)
               Join the Community
             </h2>
             <p className="text-xs sm:text-sm text-muted mt-0.5">
-              Microsoft Student Learn Community • VIIT (2025–2029)
+              Microsoft Learn Student Community • VIIT (2025–2029)
             </p>
           </div>
 

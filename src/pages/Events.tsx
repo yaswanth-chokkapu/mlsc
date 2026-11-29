@@ -83,7 +83,7 @@ export function Events() {
   return (
     <PageLayout
       title="Events"
-      description="Explore upcoming and past events, workshops, hackathons, and study jams hosted by Microsoft Student Learn Community at VIIT."
+      description="Explore upcoming and past events, workshops, hackathons, and study jams hosted by Microsoft Learn Student Community at VIIT."
     >
       <PageHeader
         eyebrow="02 — Events"

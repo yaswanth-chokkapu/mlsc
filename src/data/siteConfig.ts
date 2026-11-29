@@ -9,8 +9,8 @@ export interface SocialLinkItem {
 }
 
 export const siteConfig = {
-  CommunityName: 'Microsoft Student Learn Community',
-  clubName: 'Microsoft Student Learn Community',
+  CommunityName: 'Microsoft Learn Student Community',
+  clubName: 'Microsoft Learn Student Community',
   shortName: 'MSLC VIIT',
   organizationLine: 'Microsoft Learn Student Community (VIIT)',
   institution: "Vignan's Institute of Information Technology (Autonomous)",

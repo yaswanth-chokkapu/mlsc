@@ -93,7 +93,7 @@ export function HeroSection() {
                   <div className="bg-navy rounded-lg border border-[#0d4d8c] py-8 sm:py-12 px-4 sm:px-6 flex flex-col items-center justify-center text-center">
                     <CommunityLogo size="lg" shieldOnly />
                     <p className="mt-4 text-xs sm:text-sm font-semibold tracking-wide text-light-blue">
-                      Microsoft Student Learn Community • VIIT
+                      Microsoft Learn Student Community • VIIT
                     </p>
                   </div>
 

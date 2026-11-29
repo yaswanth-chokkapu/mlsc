@@ -12,7 +12,7 @@ interface JoinBannerProps {
 
 export function JoinBanner({
   title = 'Be a part of something bigger.',
-  description = 'Join the Microsoft Student Learn Community at VIIT and shape your future.',
+  description = 'Join the Microsoft Learn Student Community at VIIT and shape your future.',
 }: JoinBannerProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 

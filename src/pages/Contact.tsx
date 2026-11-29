@@ -41,12 +41,12 @@ export function Contact() {
   return (
     <PageLayout
       title="Contact"
-      description="Official contact email, social channels, WhatsApp community, campus location, and collaboration details for the Microsoft Student Learn Community at VIIT, Visakhapatnam."
+      description="Official contact email, social channels, WhatsApp community, campus location, and collaboration details for the Microsoft Learn Student Community at VIIT, Visakhapatnam."
     >
       <PageHeader
         eyebrow="Contact"
         title="Get in Touch"
-        description="Connect with the Microsoft Student Learn Community at VIIT for student inquiries, speaker sessions, and campus collaborations."
+        description="Connect with the Microsoft Learn Student Community at VIIT for student inquiries, speaker sessions, and campus collaborations."
         showLogo
       />
 
@@ -200,7 +200,7 @@ export function Contact() {
                 </h2>
                 <p className="text-sm sm:text-base text-muted leading-relaxed">
                   Interested in hosting a technical workshop, mentoring a hackathon team, or
-                  collaborating with the Microsoft Student Learn Community at VIIT? Reach out through our Core
+                  collaborating with the Microsoft Learn Student Community at VIIT? Reach out through our Core
                   Leadership listed on the{' '}
                   <Link to="/team" className="text-azure font-semibold hover:underline">
                     Team page

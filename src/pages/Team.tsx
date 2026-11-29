@@ -48,7 +48,7 @@ export function Team() {
   return (
     <PageLayout
       title="Team"
-      description="Meet the student leaders and domain teams of the Microsoft Student Learn Community at VIIT, Visakhapatnam."
+      description="Meet the student leaders and domain teams of the Microsoft Learn Student Community at VIIT, Visakhapatnam."
     >
       <PageHeader
         eyebrow="05 — Our Team"

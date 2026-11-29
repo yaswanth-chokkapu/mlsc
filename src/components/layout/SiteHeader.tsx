@@ -22,7 +22,7 @@ export function SiteHeader() {
           <Link
             to="/"
             className="flex items-center gap-3 min-w-0 group"
-            aria-label="Microsoft Student Learn Community Home"
+            aria-label="Microsoft Learn Student Community Home"
           >
             <CommunityLogo size="md" />
             <div className="leading-tight truncate">
@@ -30,7 +30,7 @@ export function SiteHeader() {
                 Microsoft
               </span>
               <span className="block text-xs sm:text-[13px] font-medium text-light-blue truncate group-hover:text-ms-yellow transition-colors">
-                Student Learn Community
+                Learn Student Community
               </span>
             </div>
           </Link>

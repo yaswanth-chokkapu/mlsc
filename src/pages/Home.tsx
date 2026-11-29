@@ -67,7 +67,7 @@ export function Home() {
   return (
     <PageLayout
       title="Home"
-      description="Microsoft Student Learn Community (MSLC) at VIIT, Visakhapatnam — Learn. Build. Create."
+      description="Microsoft Learn Student Community (MLSC) at VIIT, Visakhapatnam — Learn. Build. Create."
     >
       <HeroSection />
       <TechnologyStrip />
@@ -147,7 +147,7 @@ export function Home() {
           <SectionHeading
             eyebrow="03 — Our Team"
             title="Meet the Team"
-            description="All 13 student leaders and domain team members driving the Microsoft Student Learn Community at VIIT."
+            description="All 13 student leaders and domain team members driving the Microsoft Learn Student Community at VIIT."
             actionLabel="Explore Team"
             actionTo="/team"
             className="mb-6"
